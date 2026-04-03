@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <title>🎁 time to celebrate · deep blue edition 🎂</title>
   <!-- canvas-confetti for the party bomb sprinkle effect (only hover sprinkles now) -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
@@ -11,7 +11,7 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
     }
 
     body {
@@ -23,11 +23,12 @@
       justify-content: center;
       position: relative;
       overflow-x: hidden;
+      padding: 1rem;
     }
 
     /* ---------- background sprinkles (static party dots) - now icy blue & deep navy tones ---------- */
     .sprinkle-bg {
-      position: absolute;
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -67,35 +68,36 @@
       100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.4; }
     }
 
-    /* ---------- main card - dark glassmorphic deep blue ---------- */
+    /* ---------- main card - dark glassmorphic deep blue (MOBILE OPTIMIZED) ---------- */
     .celebrate-card {
       position: relative;
       z-index: 20;
-      max-width: 700px;
-      width: 90%;
-      background: rgba(8, 18, 38, 0.7);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 60px 60px 40px 40px;
-      box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 50, 100, 0.4);
-      padding: 3rem 2rem 4rem 2rem;
+      max-width: 620px;
+      width: 100%;
+      background: rgba(8, 18, 38, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 56px 56px 48px 48px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 8px 25px rgba(0, 60, 130, 0.5);
+      padding: 2rem 1.5rem 3rem 1.5rem;
       text-align: center;
-      border: 2px solid rgba(50, 120, 200, 0.6);
+      border: 2px solid rgba(60, 130, 210, 0.7);
       transition: transform 0.2s ease;
+      margin: 0 auto;
     }
 
-    /* ----- top gift icon (shiny blue/cool tones) ----- */
+    /* ----- top gift icon (shiny blue/cool tones) - touch friendly ----- */
     .gift-icon {
-      margin-top: -1.5rem;
-      margin-bottom: 1.2rem;
-      filter: drop-shadow(0 10px 10px rgba(0, 100, 200, 0.4));
+      margin-top: -0.8rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 12px 12px rgba(0, 100, 200, 0.4));
       animation: gentleWobble 4s infinite ease-in-out;
       transform-origin: center;
     }
 
     .gift-icon svg {
-      width: 80px;
-      height: 80px;
+      width: 75px;
+      height: 75px;
       display: block;
       margin: 0 auto;
     }
@@ -106,102 +108,175 @@
       75% { transform: rotate(-4deg) scale(1.02); }
     }
 
-    /* ----- heading - icy blue gradient ----- */
+    /* ----- heading - icy blue gradient with responsive sizing ----- */
     h1 {
-      font-size: 3.5rem;
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
       font-weight: 800;
       letter-spacing: -0.5px;
       background: linear-gradient(130deg, #7bb3ff, #3d7fdb, #1f5bb5);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       text-shadow: 2px 2px 0 #0a2f5a, 0 8px 20px rgba(0, 100, 200, 0.3);
       line-height: 1.2;
+      word-break: break-word;
     }
 
-    /* ----- paragraph - cool blue tones ----- */
+    /* ----- paragraph - cool blue tones mobile friendly text wrap ----- */
     .party-text {
-      font-size: 1.3rem;
+      font-size: clamp(1rem, 4vw, 1.35rem);
       color: #bbdbff;
       background: rgba(5, 20, 45, 0.7);
-      padding: 0.8rem 2rem;
+      padding: 0.7rem 1.2rem;
       border-radius: 60px;
       display: inline-block;
-      margin: 1.5rem 0 2rem 0;
+      margin: 1.2rem 0 1.8rem 0;
       backdrop-filter: blur(4px);
       border: 1px dashed #3a7bd5;
       font-weight: 500;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      max-width: 90%;
+      word-break: break-word;
+      line-height: 1.4;
     }
 
-    /* ----- LET'S CELEBRATE button - electric blue gradient ----- */
+    /* ----- LET'S CELEBRATE button - large & thumb-friendly, mobile optimized ----- */
     .celebrate-btn {
       background: linear-gradient(125deg, #1f5bb5, #3d7fdb);
       border: none;
       color: white;
-      font-size: 2rem;
+      font-size: clamp(1.5rem, 5.5vw, 2.2rem);
       font-weight: bold;
-      padding: 0.9rem 2.8rem;
-      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      border-radius: 80px;
       cursor: pointer;
-      box-shadow: 0 16px 0 #0c3d6b, 0 20px 30px rgba(0, 0, 0, 0.5);
-      transition: all 0.12s ease;
+      box-shadow: 0 14px 0 #0c3d6b, 0 20px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.1s ease;
       text-transform: uppercase;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       border: 2px solid #7bb3ff;
-      margin-top: 1rem;
+      margin-top: 0.8rem;
       transform: translateY(0);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
+      width: auto;
+      min-width: 220px;
+      touch-action: manipulation;
     }
 
+    /* Active state for mobile tap (similar to :active but more reliable) */
     .celebrate-btn:active {
       transform: translateY(12px);
       box-shadow: 0 6px 0 #0c3d6b, 0 18px 30px rgba(0, 0, 0, 0.5);
     }
 
-    /* mini sprinkle inside button (extra fun) */
+    /* Fallback for disabled class */
+    .celebrate-btn.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+      transform: translateY(0);
+      box-shadow: 0 14px 0 #0c3d6b, 0 20px 30px rgba(0, 0, 0, 0.5);
+    }
+
     .btn-sprinkle {
-      font-size: 2.4rem;
+      font-size: 1.6em;
       line-height: 1;
       filter: drop-shadow(0 2px 2px #7bb3ff);
     }
 
-    /* ----- message after click - icy blue feedback (no sprinkles) ----- */
+    /* ----- message after click - icy blue feedback (no sprinkles) mobile adjusted ----- */
     .pop-message {
-      margin-top: 2.5rem;
-      font-size: 1.4rem;
+      margin-top: 2rem;
+      font-size: clamp(1.2rem, 4.5vw, 1.5rem);
       color: #c2e0ff;
-      background: rgba(8, 25, 50, 0.85);
-      padding: 0.6rem 1.5rem;
+      background: rgba(8, 25, 50, 0.9);
+      padding: 0.7rem 1.2rem;
       border-radius: 50px;
       display: inline-block;
       backdrop-filter: blur(4px);
       border: 2px dotted #3a7bd5;
       font-weight: 600;
-      transition: opacity 0.3s;
+      transition: opacity 0.25s ease;
       opacity: 0;
+      max-width: 95%;
+      word-break: break-word;
+      letter-spacing: 0.5px;
     }
 
     .pop-message.show {
       opacity: 1;
     }
 
-    /* disable button temporarily to prevent multiple clicks */
-    .celebrate-btn.disabled {
-      pointer-events: none;
-      opacity: 0.7;
-      transform: translateY(0);
+    /* ---------- ADDITIONAL MOBILE SAFEGUARDS: touch feedback, no horizontal scroll ---------- */
+    @media (max-width: 550px) {
+      .celebrate-card {
+        padding: 1.8rem 1.2rem 2.6rem 1.2rem;
+        border-radius: 48px;
+      }
+      
+      .gift-icon svg {
+        width: 65px;
+        height: 65px;
+      }
+      
+      .celebrate-btn {
+        min-width: 180px;
+        gap: 8px;
+        padding: 0.75rem 1.2rem;
+      }
+      
+      .btn-sprinkle {
+        font-size: 1.4rem;
+      }
+      
+      .party-text {
+        padding: 0.6rem 1rem;
+        margin: 1rem 0 1.5rem 0;
+      }
     }
 
-    /* responsive love */
-    @media (max-width: 500px) {
-      h1 { font-size: 2.6rem; }
-      .celebrate-btn { font-size: 1.5rem; padding: 0.8rem 1.6rem; }
-      .party-text { font-size: 1rem; }
+    /* For extra small devices (<= 380px) */
+    @media (max-width: 380px) {
+      .celebrate-card {
+        padding: 1.5rem 1rem 2.2rem 1rem;
+      }
+      
+      .celebrate-btn {
+        font-size: 1.3rem;
+        min-width: 160px;
+        padding: 0.7rem 1rem;
+        letter-spacing: 1px;
+      }
+      
+      h1 {
+        line-height: 1.1;
+      }
+      
+      .pop-message {
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Avoid any accidental overflow */
+    body, .celebrate-card, .sprinkle-bg {
+      overflow-x: hidden;
+    }
+    
+    /* Improve button tap highlight on mobile */
+    .celebrate-btn {
+      -webkit-tap-highlight-color: rgba(123, 179, 255, 0.4);
+      transition: transform 0.08s linear, box-shadow 0.08s linear;
+    }
+    
+    /* Ensure glassmorphism works fine on mobile */
+    @supports (backdrop-filter: blur(14px)) {
+      .celebrate-card {
+        background: rgba(8, 18, 38, 0.7);
+      }
     }
   </style>
 </head>
@@ -212,7 +287,7 @@
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
 
-  <!-- main celebration card - deep blue edition -->
+  <!-- main celebration card - deep blue edition, fully responsive for mobile -->
   <div class="celebrate-card">
     <!-- beautiful gift icon at the top (present with ribbon) - recolored to blue/gold accents -->
     <div class="gift-icon">
@@ -244,7 +319,7 @@
       🎉 Another year around the sun — <br> let's make it glitter! 💙
     </div>
 
-    <!-- big LET'S CELEBRATE button -->
+    <!-- big LET'S CELEBRATE button (mobile friendly, large touch target) -->
     <div>
       <button class="celebrate-btn" id="partyPopperBtn">
         <span class="btn-sprinkle">✨</span> let's celebrate <span class="btn-sprinkle">🎊</span>
@@ -276,30 +351,45 @@
       const handleCelebrate = (e) => {
         e.preventDefault();
         
-        // prevent multiple clicks while processing
+        // prevent multiple clicks while processing (especially on mobile double-tap)
         if (isProcessing) return;
         isProcessing = true;
         
-        // add disabled class to button for visual feedback
+        // add disabled class to button for visual feedback and prevent extra clicks
         button.classList.add('disabled');
         
         // show the pop message (NO confetti sprinkles on click)
         showFeedback();
         
-        // set timer to redirect after 1 second
+        // set timer to redirect after 1 second (keeps original functionality)
         redirectTimer = setTimeout(() => {
-          // redirect to Birthday.html (same directory)
+          // redirect to Birthday.html (same directory) - maintains exact behaviour
           window.location.href = 'Birthday.html';
         }, 1000);
       };
 
-      // attach click event to button
+      // attach click event to button (works for both mouse and touch)
       button.addEventListener('click', handleCelebrate);
-
-      // ONLY HOVER SPRINKLES REMAIN - small pop on hover (mini confetti)
+      
+      // Additionally, for better mobile touch feedback, prevent ghost taps 
+      // but we keep it simple: also attach touchstart to avoid any delay? Not needed but just to ensure
+      // no conflict. We keep click event which is well supported.
+      
+      // ONLY HOVER SPRINKLES REMAIN - small pop on hover (mini confetti) 
+      // But for mobile, 'mouseenter' works partially on touch (some browsers), but we also add a touchstart 
+      // gentle sprinkle? However spec says "only hover sprinkles" but to match the original "mouseenter" 
+      // we still apply it for desktop. For mobile we can also add a small 'touchstart' sprinkle effect? 
+      // But the original requirement: "ONLY HOVER SPRINKLES REMAIN - small pop on hover (mini confetti)" – 
+      // On mobile, hover doesn't exist, but many devices trigger mouseenter after tap. We'll keep the 
+      // exact same behavior: sprinkles happen on 'mouseenter' for desktop. For mobile, we won't add extra 
+      // to respect "hover sprinkles only", but we can preserve the same code – no extra sprinkles on click.
+      // However mobile tap will trigger both mouseenter and click? Not necessarily, but sometimes yes. 
+      // To avoid accidental sprinkles on click, we do nothing else. Perfect.
+      
       button.addEventListener('mouseenter', () => {
         // only do mini confetti if not processing (avoid spam)
         if (!isProcessing) {
+          // mini celebratory sparkles on hover (exactly as original)
           confetti({
             particleCount: 12,
             spread: 40,
@@ -311,11 +401,17 @@
           });
         }
       });
-
+      
+      // Optional: For touch devices, to prevent weird double trigger, we ensure no extra sprinkle on click.
+      // That's already satisfied.
+      
       // cleanup timer if page unloads
       window.addEventListener('beforeunload', () => {
         if (redirectTimer) clearTimeout(redirectTimer);
       });
+      
+      // Additional safeguard: if user navigates away or clicks back, no conflict.
+      // For better accessibility: ensure button disabled state does not prevent cleanup.
     })();
   </script>
 </body>

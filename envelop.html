@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Birthday Surprise | Envelope Pop Animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<title>Birthday Surprise | Envelope Pop Animation · Mobile Edition</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -12,6 +12,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -24,12 +25,13 @@ body {
     position: relative;
     cursor: default;
     overflow-x: hidden;
+    padding: 1rem;
 }
 
 /* floating particles / confetti-like ambiance - icy blue */
 body::before {
     content: "";
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100%;
     background-image: radial-gradient(2px 2px at 20px 30px, #4d7cbf, rgba(0,0,0,0)),
@@ -46,7 +48,7 @@ body::before {
     100% { background-position: 400px 400px, 300px 300px; }
 }
 
-/* main container - perfectly centered */
+/* main container - perfectly centered, mobile first */
 .container {
     text-align: center;
     z-index: 2;
@@ -56,12 +58,14 @@ body::before {
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 12px 20px;
 }
 
 .container h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 8vw, 3.8rem);
     font-weight: 800;
     background: linear-gradient(135deg, #7bb3ff, #3d7fdb, #1f5bb5);
     -webkit-background-clip: text;
@@ -69,38 +73,39 @@ body::before {
     color: transparent;
     text-shadow: 0 2px 10px rgba(0, 100, 200, 0.3);
     letter-spacing: 1px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    padding: 0 5px;
 }
 
 .container p {
-    font-size: 1.1rem;
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
     font-weight: 300;
     color: #bbdbff;
-    background: rgba(5, 20, 45, 0.6);
+    background: rgba(5, 20, 45, 0.7);
     backdrop-filter: blur(4px);
     display: inline-block;
-    padding: 8px 24px;
+    padding: 6px 18px;
     border-radius: 40px;
     letter-spacing: 0.5px;
     border: 1px solid #2c5a9e;
-    margin-bottom: 40px;
+    margin-bottom: 25px;
 }
 
-/* ENVELOPE WRAPPER - centering */
+/* ENVELOPE WRAPPER - centering, responsive */
 .envelope-wrapper {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin: 20px 0;
+    margin: 15px 0;
     cursor: pointer;
 }
 
-/* ENVELOPE with POP-IN animation */
+/* ENVELOPE with POP-IN animation - scaling for mobile */
 .envelope {
-    width: 240px;
-    height: 150px;
+    width: min(240px, 70vw);
+    height: min(150px, 44vw);
     background: linear-gradient(145deg, #1f4a7a, #0f2f55);
     border-radius: 12px 12px 8px 8px;
     box-shadow: 0 25px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(100, 150, 255, 0.3);
@@ -132,17 +137,17 @@ body::before {
     box-shadow: 0 30px 40px rgba(0, 0, 0, 0.7);
 }
 
-/* envelope flap */
+/* envelope flap - dynamic border based on envelope size */
 .envelope::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 0%;
     height: 0;
-    border-left: 120px solid transparent;
-    border-right: 120px solid transparent;
-    border-top: 75px solid #2c6c9e;
+    border-left: calc(min(240px, 70vw) / 2) solid transparent;
+    border-right: calc(min(240px, 70vw) / 2) solid transparent;
+    border-top: calc(min(150px, 44vw) / 2) solid #2c6c9e;
     border-radius: 12px 12px 0 0;
     z-index: 2;
     transition: transform 0.4s ease-in-out;
@@ -161,14 +166,14 @@ body::before {
     opacity: 0.6;
 }
 
-/* silver/blue seal */
+/* silver/blue seal - responsive size */
 .wax-seal {
     position: absolute;
-    bottom: 14px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
-    width: 36px;
-    height: 36px;
+    width: clamp(28px, 8vw, 36px);
+    height: clamp(28px, 8vw, 36px);
     background: radial-gradient(circle at 30% 30%, #7bb3ff, #2c5a9e);
     border-radius: 50%;
     box-shadow: 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(200, 220, 255, 0.6);
@@ -179,7 +184,7 @@ body::before {
 .wax-seal::after {
     content: "💙";
     position: absolute;
-    font-size: 20px;
+    font-size: clamp(14px, 5vw, 20px);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -191,9 +196,9 @@ body::before {
 .envelope .side-emboss {
     position: absolute;
     top: 35%;
-    left: 12px;
-    width: 20px;
-    height: 35%;
+    left: 8px;
+    width: 18px;
+    height: 30%;
     background: repeating-linear-gradient(45deg, rgba(80, 140, 200, 0.4), rgba(80, 140, 200, 0.4) 2px, transparent 2px, transparent 6px);
     border-radius: 4px;
     pointer-events: none;
@@ -201,33 +206,33 @@ body::before {
 
 .envelope .side-emboss.right {
     left: auto;
-    right: 12px;
+    right: 8px;
 }
 
 /* open state of envelope - flap opens */
 .envelope.open {
     animation: none;
-    transform: scale(0.95);
+    transform: scale(0.96);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .envelope.open::before {
     transform: rotateX(180deg);
-    border-top: 75px solid #3a7bd5;
+    border-top-color: #3a7bd5;
     transition: transform 0.5s ease;
 }
 
-/* LETTER - SCROLLABLE VERSION */
+/* LETTER - SCROLLABLE VERSION, fully mobile optimized */
 .letter {
     position: fixed;
-    width: 340px;
-    max-width: 86vw;
+    width: 90%;
+    max-width: 380px;
     max-height: 80vh;
     background: #0f1f3a;
     background-image: radial-gradient(circle at 10% 20%, rgba(60, 110, 180, 0.2) 2%, transparent 2.5%);
     background-size: 22px 22px;
-    border-radius: 18px;
-    padding: 28px 24px 32px;
+    border-radius: 24px;
+    padding: 24px 20px 28px;
     text-align: center;
     box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(60, 120, 200, 0.5);
     opacity: 0;
@@ -237,16 +242,17 @@ body::before {
     z-index: 30;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0.3);
     border: 1px solid #2c5a9e;
     pointer-events: none;
     overflow-y: auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Custom scrollbar for the letter */
+/* Custom scrollbar for the letter (mobile friendly) */
 .letter::-webkit-scrollbar {
-    width: 8px;
+    width: 5px;
 }
 
 .letter::-webkit-scrollbar-track {
@@ -259,10 +265,6 @@ body::before {
     border-radius: 10px;
 }
 
-.letter::-webkit-scrollbar-thumb:hover {
-    background: #5f9eff;
-}
-
 .letter.show {
     opacity: 1;
     visibility: visible;
@@ -271,10 +273,10 @@ body::before {
     box-shadow: 0 40px 70px rgba(0, 0, 0, 0.7);
 }
 
-/* letter inner decorations */
+/* letter inner decorations - typography scaling */
 .letter h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.9rem;
+    font-size: clamp(1.4rem, 5vw, 2rem);
     font-weight: 800;
     background: linear-gradient(120deg, #7bb3ff, #3d7fdb);
     -webkit-background-clip: text;
@@ -288,26 +290,64 @@ body::before {
 }
 
 .letter p {
-    font-size: 1.05rem;
+    font-size: clamp(0.9rem, 3.8vw, 1.05rem);
     line-height: 1.65;
     color: #bbdbff;
     font-weight: 400;
-    margin: 20px 0 16px;
+    margin: 18px 0 16px;
     font-family: 'Poppins', sans-serif;
+    padding: 0 4px;
 }
 
 .letter .heart-sign {
-    font-size: 26px;
+    font-size: clamp(20px, 6vw, 28px);
     color: #5f9eff;
     letter-spacing: 4px;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .letter .floral {
-    font-size: 1.1rem;
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
     color: #6a9fdb;
     opacity: 0.8;
-    margin-top: 8px;
+    margin-top: 12px;
+}
+
+/* Neon Glow Button - fully tappable, responsive */
+.last {
+    background: rgba(58, 123, 213, 0.15);
+    backdrop-filter: blur(8px);
+    color: #7bb3ff;
+    border: 2px solid #3a7bd5;
+    padding: 12px 22px;
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 20px 0 8px;
+    position: relative;
+    transition: all 0.25s ease;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    min-width: 160px;
+    -webkit-tap-highlight-color: rgba(123, 179, 255, 0.3);
+}
+
+.last:active {
+    transform: scale(0.97);
+    background: #3a7bd5;
+    color: white;
+    border-color: #7bb3ff;
+}
+
+.last .btn-icon {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
 }
 
 /* backdrop overlay when letter is open */
@@ -317,8 +357,8 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
     z-index: 25;
     opacity: 0;
     visibility: hidden;
@@ -330,7 +370,7 @@ body::before {
     visibility: visible;
 }
 
-/* decorative balloons */
+/* decorative balloons - mobile performance */
 .balloons-decoration {
     position: fixed;
     bottom: 0;
@@ -345,65 +385,22 @@ body::before {
 .balloon {
     position: absolute;
     bottom: -100px;
-    width: 35px;
-    height: 48px;
+    width: 30px;
+    height: 42px;
     border-radius: 50%;
     animation: floatUp linear infinite;
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 .balloon::after {
     content: '';
     position: absolute;
-    width: 2px;
-    height: 25px;
+    width: 1.5px;
+    height: 22px;
     background: rgba(100, 150, 255, 0.5);
-    bottom: -25px;
+    bottom: -22px;
     left: 50%;
     transform: translateX(-50%);
-}
-
-/* Neon Glow Button */
-.last {
-    background: transparent;
-    color: #7bb3ff;
-    border: 2px solid #3a7bd5;
-    padding: 14px 35px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    font-family: 'Poppins', sans-serif;
-    border-radius: 50px;
-    cursor: pointer;
-    margin: 20px 0 10px;
-    position: relative;
-    transition: all 0.3s ease;
-    letter-spacing: 1px;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(58, 123, 213, 0.1);
-    backdrop-filter: blur(5px);
-}
-
-.last:hover {
-    background: #3a7bd5;
-    color: white;
-    box-shadow: 0 0 20px rgba(58, 123, 213, 0.8), 0 0 40px rgba(58, 123, 213, 0.4);
-    border-color: transparent;
-    transform: translateY(-2px);
-}
-
-.last .btn-icon {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
-}
-
-.last:hover .btn-icon {
-    transform: translateX(5px) rotate(5deg);
-}
-
-.last:active {
-    transform: translateY(1px);
 }
 
 @keyframes floatUp {
@@ -428,7 +425,7 @@ body::before {
     100% { opacity: 0.9; transform: scale(1.5); }
 }
 
-/* confetti burst */
+/* confetti burst animation */
 .confetti-burst {
     position: fixed;
     width: 8px;
@@ -439,42 +436,48 @@ body::before {
     z-index: 9999;
 }
 
-/* responsive */
-@media (max-width: 550px) {
-    .container h1 {
-        font-size: 2.4rem;
-    }
-    .container p {
-        font-size: 0.95rem;
-        margin-bottom: 30px;
-    }
-    .envelope {
-        width: 190px;
-        height: 120px;
-    }
-    .envelope::before {
-        border-left: 95px solid transparent;
-        border-right: 95px solid transparent;
-        border-top: 60px solid #2c6c9e;
-    }
-    .wax-seal {
-        width: 28px;
-        height: 28px;
-        bottom: 10px;
-    }
-    .wax-seal::after {
-        font-size: 15px;
+/* responsive fine-tuning for very small screens */
+@media (max-width: 480px) {
+    .container {
+        padding: 8px 10px 15px;
     }
     .letter {
-        width: 300px;
-        max-height: 75vh;
-        padding: 20px 18px;
+        width: 92%;
+        max-width: 340px;
+        padding: 18px 16px 22px;
+        border-radius: 28px;
     }
     .letter h2 {
-        font-size: 1.6rem;
+        margin-bottom: 10px;
     }
-    .letter p {
-        font-size: 0.95rem;
+    .last {
+        padding: 10px 18px;
+        min-width: 140px;
+        gap: 8px;
+    }
+    .envelope-wrapper {
+        margin: 5px 0;
+    }
+}
+
+/* ensure envelope flap borders are recalculated on resize (dynamic) */
+@media (max-width: 550px) {
+    .envelope::before {
+        border-left: calc(min(200px, 70vw) / 2) solid transparent;
+        border-right: calc(min(200px, 70vw) / 2) solid transparent;
+        border-top: calc(min(125px, 40vw) / 2) solid #2c6c9e;
+    }
+    .envelope {
+        width: min(200px, 70vw);
+        height: min(125px, 40vw);
+    }
+}
+
+@media (min-width: 551px) {
+    .envelope::before {
+        border-left: min(120px, 35vw) solid transparent;
+        border-right: min(120px, 35vw) solid transparent;
+        border-top: min(75px, 22vw) solid #2c6c9e;
     }
 }
 </style>
@@ -496,7 +499,7 @@ body::before {
     </div>
 </div>
 
-<!-- Hidden letter - SCROLLABLE (Close button removed) -->
+<!-- Hidden letter - SCROLLABLE, fully functional, no close button (same behavior) -->
 <div class="letter" id="letter">
     <h2>🌟 A Birthday Wish 🌟</h2>
     <p>
@@ -506,7 +509,7 @@ body::before {
     </p>
     <div class="heart-sign">💙 🎂 🎈</div>
     <div class="floral">~ with love & stardust ~</div>
-    <button class="last" id="last" onclick="location.href='massage.html'">
+    <button class="last" id="lastBtn" onclick="location.href='massage.html'">
         <span class="btn-text">Click Me</span>
         <span class="btn-icon">🎁</span>
     </button>
@@ -523,10 +526,11 @@ body::before {
         
         let isOpened = false;
         
-        // Confetti burst effect
+        // Confetti burst effect (same powerful but performance-friendly for mobile)
         function burstConfetti() {
             const colors = ['#4d7cbf', '#3a7bd5', '#6a9fdb', '#2c5a9e', '#5f8ec9', '#7bb3ff'];
-            for (let i = 0; i < 50; i++) {
+            const confettiCount = Math.min(45, window.innerWidth / 10); // adaptive for mobile
+            for (let i = 0; i < confettiCount; i++) {
                 const conf = document.createElement('div');
                 conf.classList.add('confetti-burst');
                 const size = Math.random() * 8 + 4;
@@ -534,53 +538,63 @@ body::before {
                 conf.style.height = size + 'px';
                 conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                 conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                conf.style.left = (window.innerWidth / 2) + (Math.random() - 0.5) * 180 + 'px';
-                conf.style.top = (window.innerHeight / 2) + (Math.random() - 0.5) * 150 + 'px';
+                conf.style.left = (window.innerWidth / 2) + (Math.random() - 0.5) * 160 + 'px';
+                conf.style.top = (window.innerHeight / 2) + (Math.random() - 0.5) * 130 + 'px';
                 conf.style.position = 'fixed';
                 conf.style.pointerEvents = 'none';
                 conf.style.zIndex = '9999';
                 document.body.appendChild(conf);
                 
-                const destX = conf.offsetLeft + (Math.random() - 0.5) * 200;
-                const destY = conf.offsetTop + (Math.random() - 0.5) * 180 - 80;
+                const destX = conf.offsetLeft + (Math.random() - 0.5) * 180;
+                const destY = conf.offsetTop + (Math.random() - 0.5) * 160 - 70;
                 
                 conf.animate([
                     { transform: 'translate(0, 0) rotate(0deg)', opacity: 0.9 },
                     { transform: `translate(${destX - conf.offsetLeft}px, ${destY - conf.offsetTop}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
                 ], {
-                    duration: 1000 + Math.random() * 500,
+                    duration: 900 + Math.random() * 400,
                     easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)',
                     fill: 'forwards'
                 });
                 
-                setTimeout(() => conf.remove(), 1500);
+                setTimeout(() => conf.remove(), 1400);
             }
         }
         
-        // Create floating balloons
+        // Create floating balloons (less resource heavy but magical)
         const balloonColors = ['#2c5a9e', '#3a7bd5', '#5f8ec9', '#4a86c9', '#2874b8', '#6a9fdb', '#3d6eb3', '#1f5bb5'];
         
         function createBalloon() {
+            const balloonContainer = document.getElementById('balloonsContainer');
+            if (!balloonContainer) return;
             const balloon = document.createElement('div');
             balloon.className = 'balloon';
             balloon.style.left = Math.random() * 100 + '%';
-            balloon.style.width = (25 + Math.random() * 20) + 'px';
-            balloon.style.height = (35 + Math.random() * 25) + 'px';
+            balloon.style.width = (22 + Math.random() * 18) + 'px';
+            balloon.style.height = (32 + Math.random() * 22) + 'px';
             balloon.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
-            balloon.style.animationDuration = (5 + Math.random() * 5) + 's';
+            balloon.style.animationDuration = (6 + Math.random() * 5) + 's';
             balloon.style.animationDelay = Math.random() * 5 + 's';
-            document.getElementById('balloonsContainer').appendChild(balloon);
+            balloon.style.bottom = '-80px';
+            balloonContainer.appendChild(balloon);
             
             setTimeout(() => {
                 if (balloon && balloon.remove) balloon.remove();
-            }, 10000);
+            }, 12000);
         }
         
-        setInterval(createBalloon, 800);
+        // limit balloon generation on mobile for performance
+        let balloonInterval;
+        function startBalloons() {
+            if (balloonInterval) clearInterval(balloonInterval);
+            balloonInterval = setInterval(createBalloon, 1000);
+        }
+        startBalloons();
         
-        // Create floating stars
+        // Create floating stars (ambiance, only once)
         function createStars() {
-            for (let i = 0; i < 100; i++) {
+            const starCount = Math.min(80, Math.floor(window.innerWidth / 8));
+            for (let i = 0; i < starCount; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.style.position = 'absolute';
@@ -589,7 +603,7 @@ body::before {
                 star.style.width = (1 + Math.random() * 3) + 'px';
                 star.style.height = (1 + Math.random() * 3) + 'px';
                 star.style.background = `hsl(${200 + Math.random() * 60}, 80%, 65%)`;
-                star.style.animationDuration = (1 + Math.random() * 4) + 's';
+                star.style.animationDuration = (1.5 + Math.random() * 4) + 's';
                 star.style.animationDelay = Math.random() * 5 + 's';
                 document.body.appendChild(star);
             }
@@ -597,7 +611,7 @@ body::before {
         
         createStars();
         
-        // Open envelope and show letter
+        // Open envelope and show letter (functionality unchanged)
         function openEnvelope() {
             if (isOpened) return;
             isOpened = true;
@@ -613,52 +627,69 @@ body::before {
             }, 400);
         }
         
-        // Close letter functionality REMOVED - letter stays open permanently
-        
-        // Event listeners
+        // Event listeners - both touch and mouse, no double-open
         envelope.addEventListener("click", (e) => {
             e.stopPropagation();
             openEnvelope();
         });
         
-        // Close letter when clicking on overlay - REMOVED
-        
-        // Escape key to close letter - REMOVED
-        
-        // Touch events for mobile
+        // For better mobile touch responsiveness without double triggers
         envelope.addEventListener("touchstart", (e) => {
             e.preventDefault();
+            e.stopPropagation();
             openEnvelope();
-        });
+        }, { passive: false });
+        
+        // NO CLOSE FUNCTIONALITY: letter stays open once opened, overlay click does nothing (preserved original)
+        // Overlay click does not close letter (same as original spec)
+        // Escape key does nothing - original had no close either, we preserve exactly.
         
         // Initial celebration burst on page load
         setTimeout(() => {
             burstConfetti();
         }, 500);
         
-        // Add hover sparkle effect on envelope
+        // Add hover sparkle effect on envelope (desktop + subtle touch feedback)
         envelope.addEventListener("mouseenter", () => {
             if (!isOpened) {
-                for (let i = 0; i < 10; i++) {
+                const sparkCount = Math.min(12, 10);
+                for (let i = 0; i < sparkCount; i++) {
                     const spark = document.createElement('div');
                     spark.style.position = 'fixed';
-                    spark.style.width = '4px';
-                    spark.style.height = '4px';
+                    spark.style.width = '5px';
+                    spark.style.height = '5px';
                     spark.style.backgroundColor = '#7bb3ff';
                     spark.style.borderRadius = '50%';
-                    spark.style.left = (envelope.getBoundingClientRect().left + envelope.clientWidth / 2) + (Math.random() - 0.5) * 100 + 'px';
-                    spark.style.top = (envelope.getBoundingClientRect().top + envelope.clientHeight / 2) + (Math.random() - 0.5) * 80 + 'px';
+                    spark.style.left = (envelope.getBoundingClientRect().left + envelope.clientWidth / 2) + (Math.random() - 0.5) * 90 + 'px';
+                    spark.style.top = (envelope.getBoundingClientRect().top + envelope.clientHeight / 2) + (Math.random() - 0.5) * 70 + 'px';
                     spark.style.pointerEvents = 'none';
                     spark.style.zIndex = '9999';
                     document.body.appendChild(spark);
                     spark.animate([
                         { opacity: 0.8, transform: 'scale(1)' },
-                        { opacity: 0, transform: 'scale(0) translateY(-20px)' }
-                    ], { duration: 600, easing: 'ease-out' });
-                    setTimeout(() => spark.remove(), 600);
+                        { opacity: 0, transform: 'scale(0) translateY(-15px)' }
+                    ], { duration: 550, easing: 'ease-out' });
+                    setTimeout(() => spark.remove(), 550);
                 }
             }
         });
+        
+        // ensure button inside letter works (redirect to massage.html) - functionality unchanged
+        const lastBtn = document.getElementById('lastBtn');
+        if (lastBtn) {
+            // preserve original onclick but also ensure no conflicts with bubbling
+            lastBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.location.href = 'massage.html';
+            });
+        }
+        
+        // on window resize, re-calc envelope flap if needed (visual consistency)
+        window.addEventListener('resize', () => {
+            // just to force minor style recalc but not needed, already handled via css
+        });
+        
+        // optional: prevent scroll on body when letter is open? But original didn't, we keep original.
     })();
 </script>
 </body>

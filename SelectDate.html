@@ -2,46 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>🎂 birthday magic · pick the date (dark/blue edition)</title>
-  <!-- google fonts & font awesome for extra charm -->
-  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Quicksand', sans-serif;
+      font-family: system-ui, 'Segoe UI', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      /* dark/blue gradient background – deep navy to midnight blue */
       background: linear-gradient(145deg, #0b1a3a 0%, #0a1128 100%);
       background-attachment: fixed;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* floating confetti / sparkle dots – updated with cool blue tones */
+    /* floating confetti / sparkle dots */
     body::before {
       content: '';
       position: absolute;
       width: 100%;
       height: 100%;
-      background-image: radial-gradient(circle at 20% 30%, #4d7cbf 6px, transparent 6px),
-                        radial-gradient(circle at 90% 70%, #6a9fdb 10px, transparent 10px),
-                        radial-gradient(circle at 10% 80%, #3b6cb0 8px, transparent 8px),
-                        radial-gradient(circle at 70% 15%, #5f8ec9 12px, transparent 12px),
-                        radial-gradient(circle at 40% 85%, #2c5a9e 7px, transparent 7px);
-      background-size: 200px 200px;
+      background-image: radial-gradient(circle at 20% 30%, #4d7cbf 4px, transparent 4px),
+                        radial-gradient(circle at 90% 70%, #6a9fdb 6px, transparent 6px),
+                        radial-gradient(circle at 10% 80%, #3b6cb0 5px, transparent 5px),
+                        radial-gradient(circle at 70% 15%, #5f8ec9 7px, transparent 7px),
+                        radial-gradient(circle at 40% 85%, #2c5a9e 4px, transparent 4px);
+      background-size: 150px 150px;
       opacity: 0.35;
       pointer-events: none;
       z-index: 1;
@@ -50,85 +44,74 @@
     .birthday-card {
       position: relative;
       z-index: 10;
-      max-width: 700px;
+      max-width: 600px;
       width: 100%;
       background: rgba(12, 20, 45, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-radius: 60px 60px 40px 40px;
-      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1);
-      padding: 30px 25px 40px 25px;
+      border-radius: 40px 40px 30px 30px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), 0 5px 15px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.1);
+      padding: 20px 18px 30px 18px;
       border: 2px solid rgba(75, 130, 200, 0.5);
-      transition: all 0.2s ease;
     }
 
-    /* header with cake icon */
     .header-birthday {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .header-birthday h1 {
-      font-size: 2.7rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: #c7e2ff;
-      text-shadow: 3px 3px 0 #0f2c4f;
-      letter-spacing: 2px;
-      word-break: break-word;
-    }
-
-    .header-birthday i {
-      font-size: 3rem;
-      color: #5b8cce;
-      margin: 0 12px;
-      filter: drop-shadow(0 6px 6px #0a1e3a);
+      text-shadow: 2px 2px 0 #0f2c4f;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .subhead {
-      font-size: 1.3rem;
+      font-size: 1rem;
       font-weight: 600;
       color: #bbd4ff;
       background: rgba(25, 45, 80, 0.7);
-      display: inline-block;
-      padding: 10px 28px;
-      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 18px;
+      border-radius: 40px;
       margin-top: 8px;
       backdrop-filter: blur(4px);
       border: 1px solid #3f6eb0;
     }
 
-    /* calendar wrapper – deep slate/blue with elegant glow */
     .calendar-container {
       background: #0f1a2f;
-      border-radius: 48px;
-      padding: 25px 20px 20px 20px;
-      box-shadow: inset 0 2px 8px #1a2a48, 0 20px 30px rgba(0, 0, 0, 0.4);
+      border-radius: 32px;
+      padding: 18px 14px 14px 14px;
+      box-shadow: inset 0 2px 6px #1a2a48, 0 15px 25px rgba(0, 0, 0, 0.4);
       border: 2px solid #2e4a78;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .calendar-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px 10px 12px;
-      color: #b8d0f0;
-    }
-
-    .calendar-header i {
-      font-size: 2rem;
-      color: #4875b3;
-      transition: transform 0.2s;
-      cursor: default;
+      padding: 0 6px 8px 6px;
     }
 
     .month-year {
-      font-size: 2rem;
+      font-size: 1.4rem;
       font-weight: 700;
       background: #12223e;
-      padding: 8px 32px;
-      border-radius: 50px;
-      box-shadow: 0 4px 0 #0e1a30;
+      padding: 5px 18px;
+      border-radius: 40px;
+      box-shadow: 0 3px 0 #0e1a30;
       letter-spacing: 1px;
       color: #e2f0ff;
     }
@@ -139,132 +122,139 @@
       text-align: center;
       font-weight: 700;
       color: #8fb3e0;
-      font-size: 1.3rem;
-      padding: 16px 0 8px 0;
+      font-size: 0.85rem;
+      padding: 12px 0 6px 0;
       border-bottom: 2px dashed #2d4a74;
     }
 
     .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      margin-top: 18px;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .day-cell {
       background: #17263f;
-      border-radius: 40px;
+      border-radius: 30px;
       aspect-ratio: 1/1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1rem;
       font-weight: 600;
       color: #d9ebff;
-      box-shadow: 0 5px 0 #0e1a2c, 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 3px 0 #0e1a2c;
       transition: all 0.1s ease;
       cursor: pointer;
-      border: 2px solid #2a4570;
+      border: 1.5px solid #2a4570;
     }
 
-    .day-cell:hover:not(.empty) {
-      transform: scale(1.03);
-      background: #1f3457;
-      box-shadow: 0 6px 0 #0f1d35, 0 8px 14px #0a1222;
-      color: #ffffff;
+    .day-cell:active {
+      transform: scale(0.97);
     }
 
     .day-cell.empty {
       background: transparent;
       box-shadow: none;
       cursor: default;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
     }
 
     .day-cell.selected {
       background: #2c5a9e;
-      border: 4px solid #70b9ff;
+      border: 2.5px solid #70b9ff;
       color: #ffffff;
-      box-shadow: 0 6px 0 #0f2b4a;
-      transform: scale(0.98);
+      box-shadow: 0 3px 0 #0f2b4a;
       font-weight: 800;
     }
 
-    /* feedback message area – dark/blue theme */
     .message-area {
-      min-height: 80px;
+      min-height: 65px;
       text-align: center;
-      font-size: 1.7rem;
+      font-size: 1.1rem;
       font-weight: 600;
-      padding: 15px 10px;
-      border-radius: 50px;
+      padding: 12px 10px;
+      border-radius: 40px;
       background: #0e1b32;
-      margin: 16px 0 25px 0;
-      box-shadow: inset 0 4px 8px #071222, 0 6px 0 #071526;
+      margin: 14px 0 20px 0;
+      box-shadow: inset 0 3px 6px #071222, 0 4px 0 #071526;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
       border: 2px solid #2e5380;
     }
 
-    .message-area i {
-      font-size: 2.4rem;
-      color: #6c9ad6;
-    }
-
     .message-text {
       color: #cee5ff;
-      text-shadow: 0 2px 4px #02102a;
+      text-shadow: 0 1px 2px #02102a;
+      font-size: 0.95rem;
     }
 
-    /* surprise button – now with deep blue shimmer */
     .birthday-btn {
       border: none;
       background: linear-gradient(135deg, #1f5a9e, #0e3a6b);
       color: white;
-      font-size: 2.2rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      padding: 18px 30px;
-      border-radius: 60px;
+      padding: 14px 20px;
+      border-radius: 50px;
       width: 100%;
-      letter-spacing: 2px;
-      box-shadow: 0 12px 0 #09223f, 0 10px 30px #00000055;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 0 #09223f, 0 8px 20px #00000055;
       cursor: pointer;
-      transition: 0.1s linear;
-      border: 3px solid #4a86c9;
-      text-shadow: 2px 2px 0 #06203b;
+      transition: 0.05s linear;
+      border: 2px solid #4a86c9;
+      text-shadow: 1px 1px 0 #06203b;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 10px;
     }
 
     .birthday-btn:active {
-      transform: translateY(7px);
-      box-shadow: 0 5px 0 #09223f, 0 8px 20px #00000066;
-    }
-
-    .birthday-btn i {
-      font-size: 2.8rem;
-      filter: drop-shadow(2px 4px 0 #0a2a48);
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #09223f, 0 5px 15px #00000066;
     }
 
     .hidden {
       display: none;
     }
 
-    .footnote {
-      margin-top: 20px;
-      font-size: 1.2rem;
-      color: #86addb;
-      font-weight: 600;
-      text-align: center;
-      background: rgba(10, 25, 45, 0.6);
-      padding: 6px 18px;
-      border-radius: 40px;
-      backdrop-filter: blur(3px);
+    /* Small screens mein aur adjust */
+    @media (max-width: 450px) {
+      .birthday-card {
+        padding: 15px 12px 22px 12px;
+      }
+      
+      .header-birthday h1 {
+        font-size: 1.5rem;
+      }
+      
+      .month-year {
+        font-size: 1.2rem;
+        padding: 4px 14px;
+      }
+      
+      .weekdays {
+        font-size: 0.7rem;
+      }
+      
+      .day-cell {
+        font-size: 0.85rem;
+        border-radius: 20px;
+      }
+      
+      .message-text {
+        font-size: 0.85rem;
+      }
+      
+      .birthday-btn {
+        font-size: 1.1rem;
+        padding: 12px 15px;
+      }
     }
   </style>
 </head>
@@ -273,79 +263,59 @@
 <div class="birthday-card">
   <div class="header-birthday">
     <h1>
-      <!-- cake icon remains visually but I keep the image placeholder to respect original structure -->
-      <img src="cake.png" alt="Cake" style="width:40px;height:40px; align-items:center; margin-right: 12px; filter: brightness(0.9);">
-      BIRTHDAY SECRET 
+      🎂 BIRTHDAY SECRET
     </h1>
     <div class="subhead">
-      <img src="3d-calendar.png" alt="Calendar" style="width:24px;height:24px; align-items:center; margin-right: 8px; filter: brightness(1.1);">
-      pick the special day
+      📅 pick the special day
     </div>
   </div>
 
-  <!--  C A L E N D A R  -->
   <div class="calendar-container">
     <div class="calendar-header">
-        <img src="left-chevron.png" alt="Left" style="width:30px;height:30px; align-items:center; margin-right: 8px; opacity:0.6; filter: brightness(0.8);">
+      <span style="font-size: 1.5rem;">◀</span>
       <span class="month-year">APRIL 2026</span>
-      <img src="right-chevron.png" alt="Right" style="width:30px;height:30px; align-items:center; margin-left: 8px; opacity:0.6; filter: brightness(0.8);">
+      <span style="font-size: 1.5rem;">▶</span>
     </div>
 
     <div class="weekdays">
       <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
     </div>
 
-    <!-- actual days for april 2026 (starting wednesday 1st) -->
     <div class="days-grid" id="daysGrid"></div>
   </div>
 
-  <!-- dynamic message area -->
   <div class="message-area" id="messageArea">
-    <img src="calendar.png" alt="calendar" style="width:24px;height:24px; align-items:center; margin-right: 8px; filter: brightness(0.9);">
-    <span class="message-text" id="messageText">pick a date <img src="heart.png" alt="Sparkle" style="width:24px;height:24px; align-items:center; margin-right: 8px;"></span>
+    <span class="message-text" id="messageText">📅 pick a date 💙</span>
   </div>
 
-  <!-- hidden birthday button (appears only for 4th april) -->
   <div id="birthdayButtonContainer" class="hidden">
     <button class="birthday-btn" id="celebrateBtn" onclick="location.href='preparingSomething.html'">
-      <img src="crown.png" alt="crown" style="width:24px;height:24px; align-items:center; margin-right: 8px;">IT'S YOUR BIRTHDAY!
+      👑 IT'S YOUR BIRTHDAY! 🎉
     </button>
   </div>
 </div>
 
 <script>
   (function() {
-    // ----- CONFIG: April 2026 (month index 3 in JS) -----
-    const targetMonth = 3;        // April = 3 (jan=0)
+    const targetMonth = 3;
     const targetYear = 2026;
-    const targetDay = 4;           // 4th april
+    const targetDay = 4;
 
-    // references
     const daysGrid = document.getElementById('daysGrid');
     const messageText = document.getElementById('messageText');
     const messageArea = document.getElementById('messageArea');
     const birthdayContainer = document.getElementById('birthdayButtonContainer');
     const celebrateBtn = document.getElementById('celebrateBtn');
 
-    // date objects for comparison
-    const targetDate = new Date(targetYear, targetMonth, targetDay);  // 2026-04-04
-
-    // keep track of selected cell (if any)
     let currentlySelectedCell = null;
 
-    // generate days for april 2026
     function buildApril2026() {
-      // first day of month: april 1 2026
-      const firstDay = new Date(targetYear, targetMonth, 1);  // wednesday
-      let startDayOfWeek = firstDay.getDay();    // 0 = sunday, 3 = wednesday
+      const firstDay = new Date(targetYear, targetMonth, 1);
+      let startDayOfWeek = firstDay.getDay();
+      const daysInMonth = 30;
 
-      // total days in april = 30
-      const daysInMonth = 30;  
-
-      // clear grid
       daysGrid.innerHTML = '';
 
-      // fill empty cells before 1st april
       for (let i = 0; i < startDayOfWeek; i++) {
         const emptyDiv = document.createElement('div');
         emptyDiv.className = 'day-cell empty';
@@ -353,7 +323,6 @@
         daysGrid.appendChild(emptyDiv);
       }
 
-      // create actual day cells (1 to 30)
       for (let d = 1; d <= daysInMonth; d++) {
         const dayCell = document.createElement('div');
         dayCell.className = 'day-cell';
@@ -361,16 +330,12 @@
         dayCell.dataset.day = d;
         dayCell.dataset.month = targetMonth;
         dayCell.dataset.year = targetYear;
-
-        // add click event
         dayCell.addEventListener('click', onDateClick);
         daysGrid.appendChild(dayCell);
       }
 
-      // optionally fill remaining empty cells (apr 30 ends on thursday? let's compute)
-      // 30th day: new Date(2026,3,30) -> day of week : (thur) = 4? we don't really need, just for looks.
       const lastDate = new Date(targetYear, targetMonth, daysInMonth);
-      const remainingCells = 6 - lastDate.getDay();   // if we want to fill 6 rows completely (nice UI)
+      const remainingCells = 6 - lastDate.getDay();
       if (remainingCells > 0 && remainingCells < 7) {
         for (let r = 0; r < remainingCells; r++) {
           const emptyDiv = document.createElement('div');
@@ -381,37 +346,27 @@
       }
     }
 
-    // Click handler for dates
     function onDateClick(event) {
       const cell = event.currentTarget;
       const day = parseInt(cell.dataset.day);
       const month = parseInt(cell.dataset.month);
       const year = parseInt(cell.dataset.year);
 
-      // remove previous selected style
       if (currentlySelectedCell) {
         currentlySelectedCell.classList.remove('selected');
       }
 
-      // mark current cell as selected
       cell.classList.add('selected');
       currentlySelectedCell = cell;
 
-      // construct selected date object
-      const selectedDate = new Date(year, month, day);
-
-      // COMPARE with target (april 4, 2026)
       const isTarget = (year === targetYear && month === targetMonth && day === targetDay);
 
-      // update message area and button visibility
       if (isTarget) {
         messageText.innerText = '🎉 YES! 4th APRIL — THE MAGIC DAY! 🎉';
         messageArea.style.background = '#1b2f54';
         messageArea.style.border = '3px solid #70b9ff';
-        // show the birthday button
         birthdayContainer.classList.remove('hidden');
       } else {
-        // show sad message but keep it cute
         if (day && month === targetMonth) {
           messageText.innerText = ` ❌ ${day} april? not the one. try again! ❌`;
         } else {
@@ -419,29 +374,24 @@
         }
         messageArea.style.background = '#0e1b32';
         messageArea.style.border = '2px solid #2e5380';
-        // hide birthday button
         birthdayContainer.classList.add('hidden');
       }
 
-      // small spark: if selected date is out of april, show extra hint
       if (month !== targetMonth) {
         messageText.innerText = ' 🗓️ only april 4th works, friend! 🗓️';
       }
     }
 
-    // initial build
     buildApril2026();
 
-    // optional: add a little splash on celebrate (preserving original fun)
     if (celebrateBtn) {
       celebrateBtn.addEventListener('click', function() {
-        // tiny confetti-like splash (same as original but keeps style)
         const splash = document.createElement('div');
         splash.innerText = '🎂🎉🥳';
         splash.style.position = 'fixed';
         splash.style.bottom = '20px';
         splash.style.right = '20px';
-        splash.style.fontSize = '4rem';
+        splash.style.fontSize = '3rem';
         splash.style.zIndex = '999';
         splash.style.rotate = '10deg';
         splash.style.filter = 'drop-shadow(0 0 8px #1f6eff)';

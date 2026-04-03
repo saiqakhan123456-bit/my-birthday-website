@@ -2,26 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Magical Birthday · Deep Blue Edition ✨</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap');
 
 body {
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: 'Poppins', sans-serif;
     background: radial-gradient(circle at top, #0a1a3a, #030b1a);
     color: #cae9ff;
     text-align: center;
+    min-height: 100vh;
 }
 
 /* Stars background - cool white/blue twinkle */
 .stars {
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100%;
     background: transparent;
     pointer-events: none;
+    z-index: 0;
 }
 
 .stars span {
@@ -41,46 +45,51 @@ body {
 .container {
     position: relative;
     z-index: 2;
-    padding-top: 60px;
+    padding: 40px 16px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Cake - deep blue/purple tones */
 .cake {
     position: relative;
-    margin: auto;
-    width: 120px;
-    height: 100px;
+    margin: 20px auto;
+    width: 100px;
+    height: 85px;
     background: #2c5a9e;
-    border-radius: 10px;
-    box-shadow: 0 0 15px #1f4a8a;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #1f4a8a;
 }
 
 .cake::before {
     content: '';
     position: absolute;
-    width: 120px;
-    height: 30px;
+    width: 100px;
+    height: 25px;
     background: #4a86c9;
-    top: -20px;
-    border-radius: 10px;
+    top: -18px;
+    border-radius: 8px;
 }
 
 .candle {
     position: absolute;
-    width: 10px;
-    height: 30px;
+    width: 8px;
+    height: 25px;
     background: #7bb3ff;
-    top: -50px;
-    left: 55px;
+    top: -43px;
+    left: 46px;
 }
 
 .flame {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     background: #ffaa44;
     border-radius: 50%;
     animation: flicker 0.5s infinite alternate;
-    box-shadow: 0 0 8px #ffcc66;
+    box-shadow: 0 0 6px #ffcc66;
 }
 
 @keyframes flicker {
@@ -91,59 +100,62 @@ body {
 /* Heading - icy blue gradient */
 h1 {
     font-family: 'Pacifico', cursive;
-    font-size: 60px;
+    font-size: 2.5rem;
     background: linear-gradient(45deg, #6da5ff, #3b7fd8, #1f5bb5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 20px rgba(50, 120, 200, 0.6);
+    text-shadow: 0 0 15px rgba(50, 120, 200, 0.6);
+    margin: 16px 0 8px;
 }
 
 /* Paragraph */
 p {
-    font-size: 22px;
+    font-size: 1rem;
     opacity: 0.9;
     color: #bbdbff;
+    padding: 0 16px;
 }
 
 /* Button - electric blue gradient */
 button {
-    padding: 15px 35px;
-    font-size: 18px;
+    padding: 12px 28px;
+    font-size: 1rem;
     border: none;
     border-radius: 50px;
     background: linear-gradient(45deg, #1f5bb5, #3d7fdb);
     color: white;
     cursor: pointer;
     margin-top: 20px;
-    transition: 0.4s;
+    transition: 0.3s;
     border: 2px solid #7bb3ff;
     font-weight: 600;
 }
 
-button:hover {
-    transform: scale(1.15);
-    box-shadow: 0 0 20px #3d7fdb;
+button:active {
+    transform: scale(0.97);
 }
 
 /* Balloons - cool blue/cyan tones */
 .balloon {
-    position: absolute;
+    position: fixed;
     bottom: -120px;
-    width: 40px;
-    height: 55px;
+    width: 35px;
+    height: 48px;
     border-radius: 50%;
     animation: floatUp linear infinite;
     box-shadow: 0 0 8px rgba(100, 150, 255, 0.5);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .balloon::after {
     content: '';
     position: absolute;
-    width: 2px;
-    height: 30px;
+    width: 1.5px;
+    height: 25px;
     background: #7bb3ff;
-    top: 55px;
-    left: 19px;
+    top: 48px;
+    left: 17px;
 }
 
 @keyframes floatUp {
@@ -155,17 +167,19 @@ button:hover {
 
 /* Fireworks - vibrant blue/cyan explosion */
 .firework {
-    position: absolute;
-    width: 5px;
-    height: 5px;
+    position: fixed;
+    width: 4px;
+    height: 4px;
     background: #5f9eff;
     border-radius: 50%;
     animation: explode 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 1;
 }
 
 @keyframes explode {
     to {
-        transform: scale(15);
+        transform: scale(12);
         opacity: 0;
     }
 }
@@ -173,16 +187,16 @@ button:hover {
 /* Small feedback message style */
 .pop-message {
     position: fixed;
-    bottom: 30px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     background: rgba(8, 25, 50, 0.95);
     backdrop-filter: blur(8px);
-    padding: 12px 28px;
-    border-radius: 50px;
+    padding: 10px 20px;
+    border-radius: 40px;
     border: 2px dotted #3a7bd5;
     color: #c2e0ff;
-    font-size: 1.2rem;
+    font-size: 0.85rem;
     font-weight: 600;
     z-index: 100;
     opacity: 0;
@@ -196,10 +210,61 @@ button:hover {
     opacity: 1;
 }
 
-@media (max-width: 550px) {
-    .pop-message { font-size: 0.9rem; white-space: nowrap; padding: 8px 18px; }
-    h1 { font-size: 40px; }
-    p { font-size: 18px; }
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 12px 40px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+    
+    .cake {
+        width: 85px;
+        height: 72px;
+    }
+    
+    .cake::before {
+        width: 85px;
+        height: 22px;
+        top: -15px;
+        left: 0px;
+    }
+    
+    .candle {
+        width: 7px;
+        height: 22px;
+        top: -37px;
+        left: 39px;
+    }
+    
+    button {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+    }
+    
+    .pop-message {
+        font-size: 0.7rem;
+        white-space: nowrap;
+        padding: 6px 14px;
+        bottom: 15px;
+    }
+    
+    .balloon {
+        width: 28px;
+        height: 40px;
+    }
+    
+    .balloon::after {
+        height: 20px;
+        top: 40px;
+        left: 13px;
+    }
 }
 </style>
 <!-- canvas-confetti library for sprinkle explosion effect -->
@@ -220,7 +285,7 @@ button:hover {
     <h1>Happy Birthday 🎂</h1>
     <p>It's your special day 💙 Make it unforgettable!</p>
 
-    <button id="lookNextBtn"  onclick="location.href='envelop.html'">🎁 Look Next</button>
+    <button id="lookNextBtn" onclick="location.href='envelop.html'">🎁 Look Next</button>
 </div>
 
 <!-- hidden feedback message for sprinkle pop -->
@@ -228,7 +293,7 @@ button:hover {
 
 <script>
 // Stars - same functionality, blue themed
-for(let i=0;i<100;i++){
+for(let i=0;i<80;i++){
     let star=document.createElement("span");
     star.style.top=Math.random()*100+"%";
     star.style.left=Math.random()*100+"%";
@@ -263,10 +328,8 @@ function firework(){
 setInterval(firework,800);
 
 // --- FULL PAGE SPRINKLE CONFETTI EXPLOSION ---
-// This adds the massive confetti burst that covers the whole page
 function fireSprinkleBomb() {
-    // massive sprinkle burst covering entire page
-    const count = 250;
+    const count = 200;
     const defaults = {
         origin: { y: 0.6, x: 0.5 },
         spread: 85,
@@ -274,7 +337,6 @@ function fireSprinkleBomb() {
         colors: ['#4d7cbf', '#3a7bd5', '#6a9fdb', '#2c5a9e', '#5f8ec9', '#7bb3ff', '#3d7fdb', '#1f5bb5', '#2874b8', '#4a86c9', '#2f6eb0', '#3a78b5', '#1f6392', '#7bb3ff', '#3d7fdb']
     };
 
-    // first big burst (centre)
     confetti({
         ...defaults,
         particleCount: count,
@@ -285,11 +347,10 @@ function fireSprinkleBomb() {
         ticks: 350,
     });
 
-    // extra burst from left side
     setTimeout(() => {
         confetti({
             ...defaults,
-            particleCount: 150,
+            particleCount: 120,
             origin: { y: 0.6, x: 0.15 },
             spread: 130,
             startVelocity: 40,
@@ -297,11 +358,10 @@ function fireSprinkleBomb() {
         });
     }, 60);
     
-    // extra burst from right side
     setTimeout(() => {
         confetti({
             ...defaults,
-            particleCount: 150,
+            particleCount: 120,
             origin: { y: 0.6, x: 0.85 },
             spread: 130,
             startVelocity: 40,
@@ -309,10 +369,9 @@ function fireSprinkleBomb() {
         });
     }, 60);
 
-    // burst from top corners
     setTimeout(() => {
         confetti({
-            particleCount: 180,
+            particleCount: 150,
             spread: 140,
             origin: { y: 0.2, x: 0.2 },
             startVelocity: 50,
@@ -320,7 +379,7 @@ function fireSprinkleBomb() {
             gravity: 0.6
         });
         confetti({
-            particleCount: 180,
+            particleCount: 150,
             spread: 140,
             origin: { y: 0.2, x: 0.8 },
             startVelocity: 50,
@@ -329,10 +388,9 @@ function fireSprinkleBomb() {
         });
     }, 100);
 
-    // third pop with tiny circles (sprinkles intensifies - full screen)
     setTimeout(() => {
         confetti({
-            particleCount: 400,
+            particleCount: 300,
             spread: 180,
             origin: { y: 0.5, x: 0.5 },
             startVelocity: 30,
@@ -343,10 +401,9 @@ function fireSprinkleBomb() {
         });
     }, 150);
     
-    // final burst from bottom up
     setTimeout(() => {
         confetti({
-            particleCount: 200,
+            particleCount: 150,
             spread: 100,
             origin: { y: 0.85, x: 0.5 },
             startVelocity: 55,
@@ -357,7 +414,6 @@ function fireSprinkleBomb() {
     }, 220);
 }
 
-// show feedback message temporarily
 const feedbackEl = document.getElementById('popFeedback');
 function showFeedbackMessage() {
     feedbackEl.classList.add('show');
@@ -366,42 +422,28 @@ function showFeedbackMessage() {
     }, 3500);
 }
 
-// --- nextPage function: full page sprinkle explosion + original alert ---
 function nextPageWithSprinkles() {
-    // Fire the full page sprinkle confetti bomb
     fireSprinkleBomb();
-    
-    // Show the feedback message
     showFeedbackMessage();
-    
-    // Original alert functionality (kept exactly as before)
-    // setTimeout(() => {
-    //     alert("🎊 More surprises coming! 💙");
-    // }, 150);
 }
 
-// Attach event listener to button
 const lookNextBtn = document.getElementById('lookNextBtn');
 lookNextBtn.addEventListener('click', nextPageWithSprinkles);
 
-// Add hover mini-confetti effect on Look Next button
-lookNextBtn.addEventListener('mouseenter', () => {
+// Touch-friendly hover effect (for mobile)
+lookNextBtn.addEventListener('touchstart', () => {
     confetti({
-        particleCount: 15,
-        spread: 45,
+        particleCount: 10,
+        spread: 40,
         origin: { y: 0.7, x: 0.5 },
-        startVelocity: 18,
+        startVelocity: 15,
         colors: ['#7bb3ff', '#3d7fdb', '#b8d4ff'],
         decay: 0.9,
         ticks: 100
     });
 });
 
-// ============================================
-// PAGE LOAD SPRINKLES - sprinkles appear automatically when page loads
-// ============================================
 window.addEventListener('load', function() {
-    // Small delay to ensure everything is rendered, then fire sprinkles
     setTimeout(function() {
         fireSprinkleBomb();
         showFeedbackMessage();

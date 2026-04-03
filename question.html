@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         /* ----- DARK / BLUE THEME: midnight ocean, deep navy & electric blue ----- */
@@ -22,6 +22,7 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
+            padding: 12px;
         }
 
         /* floating icy / cosmic particles - blue stars & faint hearts */
@@ -31,6 +32,7 @@
             inset: 0;
             background: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M30,15 Q35,8 42,8 Q52,8 52,18 Q52,28 40,40 Q30,48 18,40 Q8,28 8,18 Q8,8 18,8 Q25,8 30,15 Z" fill="%233a7bd5" opacity="0.2"/><circle cx="12" cy="45" r="2.5" fill="%234c7fc7" opacity="0.5"/><circle cx="48" cy="20" r="2" fill="%236a9eff" opacity="0.4"/></svg>');
             background-repeat: repeat;
+            background-size: 40px 40px;
             opacity: 0.35;
             pointer-events: none;
             z-index: 0;
@@ -40,46 +42,51 @@
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 750px;
-            padding: 2rem;
+            max-width: 600px;
+            padding: 0.5rem;
         }
 
         /* main card - deep navy glassmorphic with blue glow */
         .question-card {
-            background: rgba(8, 18, 38, 0.7);
+            background: rgba(8, 18, 38, 0.75);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border-radius: 80px 80px 100px 100px;
-            padding: 3rem 2.5rem 4rem;
-            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(50, 120, 200, 0.6) inset, 0 0 55px #1e3a8a;
+            border-radius: 50px 50px 60px 60px;
+            padding: 1.8rem 1.2rem 2.5rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(50, 120, 200, 0.6) inset, 0 0 40px #1e3a8a;
             text-align: center;
             border: 2px solid #2c5282;
             transition: all 0.3s;
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: 2rem;
             font-weight: 700;
             background: linear-gradient(135deg, #7bb3ff, #3d7fdb, #1f5bb5);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 1rem;
-            text-shadow: 0 5px 18px #0a2f5a;
-            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 3px 12px #0a2f5a;
+            letter-spacing: 1px;
         }
 
         .subtitle {
-            font-size: 2rem;
+            font-size: 1.2rem;
             color: #b8dbff;
-            margin-bottom: 3rem;
+            margin-bottom: 1.8rem;
             background: rgba(16, 40, 70, 0.85);
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
             display: inline-block;
             backdrop-filter: blur(3px);
             border: 1px solid #2e73b3;
-            box-shadow: 0 5px 15px #051e38;
+            box-shadow: 0 3px 10px #051e38;
+        }
+
+        .question-text {
+            font-size: 2.2rem !important;
+            margin: 1rem 0 !important;
         }
 
         /* button container */
@@ -87,11 +94,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 3rem;
-            margin: 3.5rem 0 1.5rem;
+            gap: 1.5rem;
+            margin: 2rem 0 1rem;
             flex-wrap: wrap;
             position: relative;
-            min-height: 200px;
+            min-height: 150px;
         }
 
         /* base button style */
@@ -99,9 +106,9 @@
             border: none;
             cursor: pointer;
             font-weight: 700;
-            border-radius: 60px;
+            border-radius: 50px;
             transition: all 0.3s ease;
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
             border: 2px solid white;
             letter-spacing: 1px;
             position: relative;
@@ -112,10 +119,10 @@
         .yes-btn {
             background: linear-gradient(145deg, #1f5bb5, #3d7fdb);
             color: white;
-            font-size: 2.2rem;
-            padding: 1.2rem 3.5rem;
-            text-shadow: 0 3px 5px #0a335a;
-            box-shadow: 0 20px 30px #00000066, 0 5px 0 #0c3d6b inset;
+            font-size: 1.5rem;
+            padding: 0.8rem 2rem;
+            text-shadow: 0 2px 4px #0a335a;
+            box-shadow: 0 12px 20px #00000066, 0 3px 0 #0c3d6b inset;
             transform: scale(1);
             transition: transform 0.1s linear;
             border: 2px solid #7bb3ff;
@@ -125,27 +132,27 @@
         .no-btn {
             background: #1f2e48;
             color: #9bbce0;
-            font-size: 2.2rem;
-            padding: 1.2rem 3.5rem;
-            box-shadow: 0 15px 25px #00000044;
+            font-size: 1.5rem;
+            padding: 0.8rem 2rem;
+            box-shadow: 0 10px 18px #00000044;
             border: 2px solid #3a6191;
             transition: all 0.2s;
         }
 
-        .no-btn:hover {
+        .no-btn:active {
             background: #2a3d60;
             color: #cae0ff;
         }
 
         /* hint text - icy blue glow */
         .hint {
-            font-size: 1.3rem;
+            font-size: 0.9rem;
             color: #a2c4f0;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             opacity: 0.9;
             background: rgba(5, 20, 45, 0.7);
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
             display: inline-block;
             transition: all 0.3s;
             border: 1px solid #2c6090;
@@ -154,37 +161,38 @@
 
         /* surprise page - deep blue romantic */
         .surprise-page {
-            background: rgba(8, 18, 40, 0.8);
+            background: rgba(8, 18, 40, 0.85);
             backdrop-filter: blur(20px);
-            border-radius: 100px 100px 120px 120px;
-            padding: 3rem 2.5rem 4rem;
-            box-shadow: 0 40px 60px #00000066, 0 0 0 2px #3a6ea5 inset;
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 60px 60px 70px 70px;
+            padding: 1.8rem 1.2rem 2.5rem;
+            box-shadow: 0 30px 50px #00000066, 0 0 0 2px #3a6ea5 inset;
             text-align: center;
             border: 3px solid #2a5f91;
             display: none;
         }
 
         .surprise-page h2 {
-            font-size: 4rem;
+            font-size: 2.2rem;
             background: linear-gradient(135deg, #6da5ff, #3b7fd8);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .surprise-page p {
-            font-size: 2rem;
+            font-size: 1.1rem;
             color: #bbdbff;
-            margin: 2rem 0;
-            line-height: 1.6;
+            margin: 1.2rem 0;
+            line-height: 1.5;
         }
 
         .heart-burst {
-            font-size: 5rem;
+            font-size: 3rem;
             animation: heartbeat 1.2s infinite;
-            margin: 2rem 0;
-            filter: drop-shadow(0 0 12px #2f7bcb);
+            margin: 1rem 0;
+            filter: drop-shadow(0 0 10px #2f7bcb);
         }
 
         @keyframes heartbeat {
@@ -195,10 +203,53 @@
             70% { transform: scale(1); }
         }
 
-        @media (max-width: 550px) {
-            h1 { font-size: 2.8rem; }
-            .subtitle { font-size: 1.6rem; }
-            .btn { font-size: 1.8rem; padding: 1rem 2rem; }
+        /* Small screens ke liye extra adjustments */
+        @media (max-width: 480px) {
+            .question-card {
+                padding: 1.2rem 0.8rem 1.8rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                padding: 0.4rem 1rem;
+            }
+            
+            .question-text {
+                font-size: 1.6rem !important;
+            }
+            
+            .btn {
+                font-size: 1.2rem;
+                padding: 0.6rem 1.5rem;
+            }
+            
+            .options {
+                gap: 1rem;
+            }
+            
+            .hint {
+                font-size: 0.75rem;
+            }
+            
+            .surprise-page {
+                padding: 1.2rem 0.8rem 1.8rem;
+            }
+            
+            .surprise-page h2 {
+                font-size: 1.8rem;
+            }
+            
+            .surprise-page p {
+                font-size: 0.9rem;
+            }
+            
+            .heart-burst {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
@@ -209,17 +260,17 @@
             <h1>💙 birthday girl 💙</h1>
             <div class="subtitle">meri taraf se ek sawaal:</div>
             
-            <h1 style="font-size: 4rem; margin: 1.5rem 0;">do you love me?</h1>
+            <h1 class="question-text" style="font-size: 2.2rem; margin: 1rem 0;">do you love me?</h1>
             
             <div class="options">
                 <!-- YES button -->
-                <button class="btn yes-btn" id="yesBtn"  onclick="location.href='celebrateTime.html'">YES 💙</button>
+                <button class="btn yes-btn" id="yesBtn" onclick="location.href='celebrateTime.html'">YES 💙</button>
                 
                 <!-- NO button -->
                 <button class="btn no-btn" id="noBtn">NO 😢</button>
             </div>
             
-            <div class="hint" id="hintText">(ek baar NO par hover karo aur dekho magic ✨)</div>
+            <div class="hint" id="hintText">(ek baar NO par tap karo aur dekho magic ✨)</div>
         </div>
 
         <!-- SURPRISE PAGE (hidden) - blue dream -->
@@ -227,9 +278,9 @@
             <div class="heart-burst">💙 💙 💙</div>
             <h2>mujhe pata tha! 💘</h2>
             <p>tumne dil jeet liya<br> happy birthday meri jaan 🎂<br>something special has been prepared...</p>
-            <div style="font-size: 5rem; margin: 1rem 0;">🥳 🎁 💙</div>
-            <p style="font-size: 1.8rem;">i love you more than anything</p>
-            <div class="hint" style="margin-top: 2rem;">✨ deep blue forever ✨</div>
+            <div style="font-size: 3rem; margin: 0.8rem 0;">🥳 🎁 💙</div>
+            <p style="font-size: 1.2rem;">i love you more than anything</p>
+            <div class="hint" style="margin-top: 1.2rem;">✨ deep blue forever ✨</div>
         </div>
     </div>
 
@@ -241,56 +292,45 @@
             const noBtn = document.getElementById('noBtn');
             const hintText = document.getElementById('hintText');
 
-            let growthInterval = null;          // interval for continuous growth
-            let isHoveringNo = false;           // track if cursor is on NO
-            let currentScale = 1;                // initial scale
-            const GROWTH_PER_INTERVAL = 0.3;      // har 0.5 sec me 0.3 scale increase (30% bada)
-            const MAX_SCALE = 10;                  // enough to cover screen
+            let growthInterval = null;
+            let isHoveringNo = false;
+            let currentScale = 1;
+            const GROWTH_PER_INTERVAL = 0.3;
+            const MAX_SCALE = 8;
 
-            // Function to update YES button size
             function growYesContinuously() {
-                if (!isHoveringNo) return;       // safety: only grow if still hovering
+                if (!isHoveringNo) return;
 
                 currentScale += GROWTH_PER_INTERVAL;
                 if (currentScale > MAX_SCALE) {
                     currentScale = MAX_SCALE;
-                    // stop interval if reached max, but we can keep it max
                 }
                 
                 yesBtn.style.transform = `scale(${currentScale})`;
-                yesBtn.style.zIndex = 100;        // keep above everything
+                yesBtn.style.zIndex = 100;
+                yesBtn.style.boxShadow = `0 20px 35px #00000099, 0 6px 0 #0c3d6b inset`;
                 
-                // make shadow more intense as it grows (blue theme)
-                yesBtn.style.boxShadow = `0 30px 45px #00000099, 0 10px 0 #0c3d6b inset`;
-                
-                // update hint based on size (same logic, blue themed text)
-                if (currentScale > 8) {
+                if (currentScale > 6) {
                     hintText.innerHTML = "😳 ab to YES ne poori screen bhar li! NO daba hi nahi sakte! 💙";
-                } else if (currentScale > 5) {
+                } else if (currentScale > 4) {
                     hintText.innerHTML = "🤯 YES bada hota ja raha hai... NO ab mushkil hai! 💙";
-                } else if (currentScale > 2.5) {
+                } else if (currentScale > 2) {
                     hintText.innerHTML = "😅 dekha? YES aur bada ho raha hai, NO se door raho! 💙";
                 }
             }
 
-            // Event: when mouse enters NO button (ek baar hover)
-            noBtn.addEventListener('mouseenter', function() {
-                if (isHoveringNo) return;          // already hovering, ignore
+            // Mouse/Touch enter for NO button
+            function onNoEnter() {
+                if (isHoveringNo) return;
                 
                 isHoveringNo = true;
-                
-                // change hint to show effect started
                 hintText.innerHTML = "⏳ ab YES har 0.5 second me bada hota jayega! NO par hi raho... 💙";
                 
-                // clear any previous interval (just in case)
                 if (growthInterval) clearInterval(growthInterval);
-                
-                // start interval: har 500ms (aadhe second) growth
                 growthInterval = setInterval(growYesContinuously, 500);
-            });
+            }
 
-            // Event: when mouse leaves NO button
-            noBtn.addEventListener('mouseleave', function() {
+            function onNoLeave() {
                 if (isHoveringNo) {
                     isHoveringNo = false;
                     
@@ -301,16 +341,30 @@
                     
                     hintText.innerHTML = "⏸️ growth ruk gayi. NO par wapas jao to phir se badhega! 💙";
                 }
+            }
+
+            // Mouse events
+            noBtn.addEventListener('mouseenter', onNoEnter);
+            noBtn.addEventListener('mouseleave', onNoLeave);
+
+            // Touch events for mobile
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                onNoEnter();
             });
 
-            // Agar koi NO click karne ki koshish kare to use rokna
+            noBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                onNoLeave();
+            });
+
+            // Prevent NO click
             noBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
                 
                 hintText.innerHTML = "😤 NO click nahi ho sakta! Dekho YES bada ho raha hai... 💙";
                 
-                // re-trigger hover in case it's needed
                 if (!isHoveringNo) {
                     isHoveringNo = true;
                     if (growthInterval) clearInterval(growthInterval);
@@ -319,27 +373,21 @@
             });
 
             // YES button click → surprise page
-            yesBtn.addEventListener('click', function() {
-                // stop any ongoing interval
+            yesBtn.addEventListener('click', function(e) {
                 if (growthInterval) {
                     clearInterval(growthInterval);
                     growthInterval = null;
                 }
                 
-                // hide question, show surprise
                 questionPage.style.display = 'none';
                 surprisePage.style.display = 'block';
-                
-                // make background a bit more vibrant (deep blue burst)
                 document.body.style.background = 'radial-gradient(circle at 30% 20%, #0a2a50, #030c1a)';
                 
-                // launch floating hearts (blue themed)
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 15; i++) {
                     createFloatingHeart();
                 }
             });
 
-            // floating hearts function - blue hearts and sparkles
             function createFloatingHeart() {
                 const symbols = ['💙', '💙', '✨', '💙', '🌊', '💎'];
                 const symbol = symbols[Math.floor(Math.random() * symbols.length)];
@@ -348,57 +396,31 @@
                 heart.style.position = 'fixed';
                 heart.style.left = Math.random() * 100 + '%';
                 heart.style.bottom = '0';
-                heart.style.fontSize = (20 + Math.random() * 40) + 'px';
+                heart.style.fontSize = (15 + Math.random() * 30) + 'px';
                 heart.style.zIndex = '9999';
                 heart.style.pointerEvents = 'none';
                 heart.style.opacity = '0.9';
-                heart.style.filter = 'drop-shadow(0 0 12px #2f7bcb)';
-                heart.style.animation = `floatUp ${2 + Math.random() * 3}s ease-out forwards`;
+                heart.style.filter = 'drop-shadow(0 0 8px #2f7bcb)';
+                heart.style.animation = `floatUp ${1.5 + Math.random() * 2.5}s ease-out forwards`;
                 document.body.appendChild(heart);
 
                 setTimeout(() => {
                     if (heart.parentNode) heart.remove();
-                }, 5000);
+                }, 4000);
             }
 
-            // add float animation if not exists
             const styleSheet = document.createElement("style");
             styleSheet.textContent = `
                 @keyframes floatUp {
                     0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-                    100% { transform: translateY(-300px) rotate(20deg); opacity: 0; }
+                    100% { transform: translateY(-250px) rotate(15deg); opacity: 0; }
                 }
             `;
             document.head.appendChild(styleSheet);
 
-            // Also handle touch for mobile
-            noBtn.addEventListener('touchstart', function(e) {
-                e.preventDefault();
-                if (!isHoveringNo) {
-                    isHoveringNo = true;
-                    if (growthInterval) clearInterval(growthInterval);
-                    growthInterval = setInterval(growYesContinuously, 500);
-                }
-            });
-
-            noBtn.addEventListener('touchend', function(e) {
-                e.preventDefault();
-                // on touchend, consider as mouseleave? Typically finger moves away.
-                if (isHoveringNo) {
-                    isHoveringNo = false;
-                    if (growthInterval) {
-                        clearInterval(growthInterval);
-                        growthInterval = null;
-                    }
-                }
-            });
-
-            // Initial reset: ensure scale starts at 1
             yesBtn.style.transform = 'scale(1)';
             currentScale = 1;
-
-            // Ensure YES button stays on top when big
-            yesBtn.style.transition = 'transform 0.1s linear'; // smooth per-update
+            yesBtn.style.transition = 'transform 0.1s linear';
         })();
     </script>
 </body>

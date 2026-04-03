@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>I Love You | Eternal Blue Love</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>I Love You | Eternal Blue Love · Mobile Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -20,11 +21,12 @@
             justify-content: center;
             font-family: 'Poppins', sans-serif;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
             cursor: default;
+            padding: 16px;
         }
 
-        /* Animated background stars */
+        /* Animated background stars - mobile friendly */
         .stars {
             position: fixed;
             top: 0;
@@ -53,7 +55,7 @@
             }
         }
 
-        /* Floating blue hearts */
+        /* Floating blue hearts - optimized for touch */
         .floating-hearts {
             position: fixed;
             top: 0;
@@ -89,19 +91,22 @@
             }
         }
 
-        /* Main container */
+        /* Main container - mobile adaptive */
         .container {
             text-align: center;
             z-index: 10;
             position: relative;
-            padding: 20px;
+            padding: 12px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        /* Glowing orb behind text */
+        /* Glowing orb behind text - mobile scaled */
         .glow-orb {
             position: absolute;
-            width: 500px;
-            height: 500px;
+            width: min(500px, 80vw);
+            height: min(500px, 80vw);
             background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
             border-radius: 50%;
             top: 50%;
@@ -117,12 +122,12 @@
                 opacity: 0.5;
             }
             50% {
-                transform: translate(-50%, -50%) scale(1.2);
+                transform: translate(-50%, -50%) scale(1.15);
                 opacity: 0.8;
             }
         }
 
-        /* Main love message */
+        /* Main love message - responsive typography */
         .love-message {
             position: relative;
             animation: fadeInScale 1s ease-out;
@@ -130,7 +135,7 @@
 
         .love-text {
             font-family: 'Dancing Script', cursive;
-            font-size: 8rem;
+            font-size: clamp(2.6rem, 12vw, 8rem);
             font-weight: 700;
             background: linear-gradient(135deg, #60a5fa, #3b82f6, #1e40af, #3b82f6, #60a5fa);
             background-size: 300% 300%;
@@ -139,9 +144,12 @@
             color: transparent;
             animation: gradientShift 4s ease infinite, textGlow 3s ease-in-out infinite;
             text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
-            margin-bottom: 30px;
-            letter-spacing: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
             position: relative;
+            white-space: normal;
+            word-break: break-word;
+            padding: 0 8px;
         }
 
         @keyframes gradientShift {
@@ -170,16 +178,17 @@
             }
         }
 
-        /* Subtitle */
+        /* Subtitle - mobile friendly */
         .subtitle {
-            font-size: 1.3rem;
+            font-size: clamp(0.85rem, 4vw, 1.3rem);
             color: rgba(191, 219, 254, 0.9);
             font-weight: 300;
-            letter-spacing: 2px;
-            margin-top: 20px;
+            letter-spacing: 1px;
+            margin-top: 12px;
             animation: fadeInUp 1s ease-out 0.5s both;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
             font-family: 'Cormorant Garamond', serif;
+            padding: 0 10px;
         }
 
         @keyframes fadeInUp {
@@ -193,14 +202,14 @@
             }
         }
 
-        /* Heart animation container */
+        /* Heart animation container - touch friendly */
         .heart-animation {
-            margin-top: 50px;
+            margin-top: 35px;
             animation: fadeInUp 1s ease-out 1s both;
         }
 
         .beating-heart {
-            font-size: 80px;
+            font-size: clamp(50px, 15vw, 80px);
             display: inline-block;
             animation: heartbeat 1.3s ease-in-out infinite;
             filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.8));
@@ -215,40 +224,43 @@
                 transform: scale(1);
             }
             50% {
-                transform: scale(1.2);
+                transform: scale(1.15);
             }
         }
 
-        /* Romantic quote */
+        /* Romantic quote - fully responsive */
         .quote {
-            margin-top: 60px;
-            font-size: 1.1rem;
-            color: rgba(191, 219, 254, 0.9);
+            margin-top: 45px;
+            font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+            color: rgba(191, 219, 254, 0.92);
             font-style: italic;
             animation: fadeInUp 1s ease-out 1.5s both;
             font-weight: 300;
-            max-width: 600px;
+            max-width: 90%;
             margin-left: auto;
             margin-right: auto;
-            padding: 20px 30px;
+            padding: 16px 20px;
             background: rgba(30, 58, 138, 0.3);
             border-radius: 60px;
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(59, 130, 246, 0.3);
             font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
+            line-height: 1.5;
         }
 
-        /* Blue energy rings */
+        /* Blue energy rings - mobile scaled */
         .energy-rings {
             position: absolute;
-            width: 400px;
-            height: 400px;
+            width: min(400px, 70vw);
+            height: min(400px, 70vw);
             border-radius: 50%;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             z-index: -1;
+            pointer-events: none;
         }
 
         .ring {
@@ -287,7 +299,7 @@
             z-index: 9999;
         }
 
-        /* Blue particle waves */
+        /* Blue particle waves - optimized count */
         .wave-particles {
             position: fixed;
             bottom: 0;
@@ -314,60 +326,64 @@
                 opacity: 0;
             }
             10% {
-                opacity: 0.8;
+                opacity: 0.7;
             }
             90% {
-                opacity: 0.8;
+                opacity: 0.7;
             }
             100% {
-                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                transform: translateY(-100vh) translateX(80px) rotate(360deg);
                 opacity: 0;
             }
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .love-text {
-                font-size: 4rem;
-                letter-spacing: 3px;
-            }
-            
-            .subtitle {
-                font-size: 1rem;
-            }
-            
-            .beating-heart {
-                font-size: 60px;
-            }
-            
-            .quote {
-                font-size: 0.9rem;
-                padding: 15px 20px;
-                margin-top: 40px;
-            }
-
-            .glow-orb {
-                width: 300px;
-                height: 300px;
-            }
+        /* Button - mobile friendly, larger tap area */
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(30, 58, 138, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            padding: 12px 20px;
+            border-radius: 50px;
+            color: #bfdbfe;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.25s ease;
+            z-index: 100;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            -webkit-tap-highlight-color: rgba(59, 130, 246, 0.4);
+            touch-action: manipulation;
         }
 
-        @media (max-width: 480px) {
-            .love-text {
-                font-size: 2.8rem;
-                letter-spacing: 2px;
-            }
-            
-            .subtitle {
-                font-size: 0.85rem;
-            }
-            
-            .beating-heart {
-                font-size: 50px;
-            }
+        .reset-btn:active {
+            transform: scale(0.96);
+            background: rgba(59, 130, 246, 0.5);
+            color: white;
         }
 
-        /* Cursor effect */
+        /* Decorative lines - responsive */
+        .decorative-line {
+            position: absolute;
+            width: min(100px, 30vw);
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: lineGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes lineGlow {
+            0%, 100% { width: min(100px, 30vw); opacity: 0.3; }
+            50% { width: min(200px, 50vw); opacity: 0.8; }
+        }
+
+        /* Custom cursor - hidden on mobile, but functional */
         .cursor-effect {
             position: fixed;
             width: 40px;
@@ -381,62 +397,47 @@
             backdrop-filter: blur(2px);
             box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
         }
-
-        .cursor-effect::before {
-            content: '💙';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 12px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        
+        /* On touch devices, hide custom cursor to avoid clutter */
+        @media (max-width: 768px) {
+            .cursor-effect {
+                display: none;
+            }
         }
 
-        .cursor-effect:hover::before {
-            opacity: 1;
+        /* Heart trail on touch - mobile adjustments */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-effect {
+                display: none;
+            }
         }
 
-        /* Button */
-        .reset-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(30, 58, 138, 0.4);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            padding: 10px 20px;
-            border-radius: 50px;
-            color: #bfdbfe;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            z-index: 100;
-            font-family: 'Poppins', sans-serif;
+        /* Extra small devices fine-tuning */
+        @media (max-width: 480px) {
+            .container {
+                padding: 8px;
+            }
+            .quote {
+                padding: 14px 16px;
+                margin-top: 35px;
+            }
+            .heart-animation {
+                margin-top: 25px;
+            }
+            .reset-btn {
+                bottom: 16px;
+                right: 16px;
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+            .decorative-line {
+                top: 12%;
+            }
         }
 
-        .reset-btn:hover {
-            background: rgba(59, 130, 246, 0.3);
-            transform: scale(1.05);
-            color: white;
-            border-color: rgba(59, 130, 246, 0.8);
-        }
-
-        /* Decorative lines */
-        .decorative-line {
-            position: absolute;
-            width: 100px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
-            top: 20%;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: lineGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes lineGlow {
-            0%, 100% { width: 100px; opacity: 0.3; }
-            50% { width: 200px; opacity: 0.8; }
+        /* Disable body scroll when interactions happen */
+        body {
+            overflow-x: hidden;
         }
     </style>
 </head>
@@ -476,10 +477,14 @@
 
 <script>
     (function() {
-        // Create stars
+        // Helper: detect if touch device (to reduce particle count)
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        // Create stars (reduced count for mobile performance but still magical)
         function createStars() {
             const starsContainer = document.getElementById('stars');
-            for (let i = 0; i < 200; i++) {
+            const starCount = isTouchDevice ? 120 : 200;
+            for (let i = 0; i < starCount; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.style.left = Math.random() * 100 + '%';
@@ -492,7 +497,7 @@
             }
         }
         
-        // Create floating blue hearts
+        // Create floating blue hearts (slightly reduced frequency on mobile)
         function createFloatingHearts() {
             const heartsContainer = document.getElementById('floatingHearts');
             const heartSymbols = ['💙', '💎', '💙', '✨', '💙', '🌟', '💙'];
@@ -502,7 +507,7 @@
                 heart.className = 'heart-float';
                 heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
                 heart.style.left = Math.random() * 100 + '%';
-                heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                heart.style.fontSize = (Math.random() * 28 + 14) + 'px';
                 heart.style.animationDuration = (Math.random() * 6 + 7) + 's';
                 heart.style.animationDelay = Math.random() * 3 + 's';
                 heartsContainer.appendChild(heart);
@@ -510,17 +515,18 @@
                 setTimeout(() => {
                     if (heart && heart.remove) heart.remove();
                 }, 13000);
-            }, 400);
+            }, isTouchDevice ? 600 : 400);
         }
         
-        // Create wave particles
+        // Create wave particles (reduced for mobile)
         function createWaveParticles() {
             const wavesContainer = document.getElementById('waveParticles');
-            for (let i = 0; i < 60; i++) {
+            const particleCount = isTouchDevice ? 35 : 60;
+            for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'wave-particle';
                 particle.style.left = Math.random() * 100 + '%';
-                particle.style.width = (Math.random() * 6 + 2) + 'px';
+                particle.style.width = (Math.random() * 5 + 2) + 'px';
                 particle.style.height = particle.style.width;
                 particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
                 particle.style.animationDelay = Math.random() * 5 + 's';
@@ -528,24 +534,25 @@
             }
         }
         
-        // Create sparkle effect on click
+        // Create sparkle effect on click/tap (mobile & desktop)
         function createSparkle(x, y) {
             const sparkleColors = ['#60a5fa', '#3b82f6', '#1e40af', '#93c5fd', '#2563eb'];
-            for (let i = 0; i < 25; i++) {
+            const sparkleCount = isTouchDevice ? 18 : 25;
+            for (let i = 0; i < sparkleCount; i++) {
                 const sparkle = document.createElement('div');
                 sparkle.className = 'sparkle';
                 sparkle.innerHTML = ['💙', '✨', '💎', '⭐', '🌟'][Math.floor(Math.random() * 5)];
                 sparkle.style.position = 'fixed';
                 sparkle.style.left = x + 'px';
                 sparkle.style.top = y + 'px';
-                sparkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                sparkle.style.fontSize = (Math.random() * 18 + 10) + 'px';
                 sparkle.style.pointerEvents = 'none';
                 sparkle.style.zIndex = '10000';
                 sparkle.style.filter = `drop-shadow(0 0 5px ${sparkleColors[Math.floor(Math.random() * sparkleColors.length)]})`;
                 document.body.appendChild(sparkle);
                 
                 const angle = Math.random() * Math.PI * 2;
-                const distance = Math.random() * 120 + 60;
+                const distance = Math.random() * 100 + 50;
                 const targetX = x + Math.cos(angle) * distance;
                 const targetY = y + Math.sin(angle) * distance;
                 
@@ -553,18 +560,22 @@
                     { transform: 'translate(0, 0) scale(1)', opacity: 1 },
                     { transform: `translate(${targetX - x}px, ${targetY - y}px) scale(0)`, opacity: 0 }
                 ], {
-                    duration: 1000,
+                    duration: 900,
                     easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)',
                     fill: 'forwards'
                 });
                 
-                setTimeout(() => sparkle.remove(), 1000);
+                setTimeout(() => sparkle.remove(), 950);
             }
         }
         
-        // Create heart trail on mouse move
+        // Heart trail on mouse move (desktop) / touch move (mobile with gentle effect)
         let lastX = 0, lastY = 0;
+        let lastTouchTime = 0;
+        
+        // For desktop mouse move
         document.addEventListener('mousemove', (e) => {
+            if (isTouchDevice) return; // skip heavy trail on touch
             const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
             if (distance > 30 && Math.random() > 0.8) {
                 const heart = document.createElement('div');
@@ -585,94 +596,163 @@
             }
         });
         
-        // Click effect
-        document.addEventListener('click', (e) => {
-            createSparkle(e.clientX, e.clientY);
-            
-            // Create additional burst
-            for (let i = 0; i < 5; i++) {
-                setTimeout(() => {
-                    createSparkle(e.clientX + (Math.random() - 0.5) * 50, e.clientY + (Math.random() - 0.5) * 50);
-                }, i * 100);
+        // Touch move gentle heart trail (limited for performance)
+        document.addEventListener('touchmove', (e) => {
+            if (!isTouchDevice) return;
+            const touch = e.touches[0];
+            if (!touch) return;
+            const now = Date.now();
+            if (now - lastTouchTime > 150) {
+                lastTouchTime = now;
+                const heart = document.createElement('div');
+                heart.innerHTML = '💙';
+                heart.style.position = 'fixed';
+                heart.style.left = touch.clientX + 'px';
+                heart.style.top = touch.clientY + 'px';
+                heart.style.fontSize = '16px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9999';
+                heart.style.filter = 'drop-shadow(0 0 3px #3b82f6)';
+                heart.style.animation = 'floatHeart 0.9s ease-out forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 900);
             }
         });
         
-        // Custom cursor effect
+        // Click/tap effect for both mouse and touch
+        function handleTap(e) {
+            let clientX, clientY;
+            if (e.touches) {
+                // touch event
+                const touch = e.touches[0];
+                if (touch) {
+                    clientX = touch.clientX;
+                    clientY = touch.clientY;
+                } else {
+                    clientX = e.changedTouches?.[0]?.clientX || window.innerWidth/2;
+                    clientY = e.changedTouches?.[0]?.clientY || window.innerHeight/2;
+                }
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            
+            if (clientX && clientY) {
+                createSparkle(clientX, clientY);
+                // Additional burst layers
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        createSparkle(clientX + (Math.random() - 0.5) * 50, clientY + (Math.random() - 0.5) * 50);
+                    }, i * 80);
+                }
+            }
+        }
+        
+        document.addEventListener('click', handleTap);
+        document.addEventListener('touchstart', handleTap, { passive: false });
+        
+        // Custom cursor effect (desktop only, hidden on mobile via CSS)
         const cursor = document.getElementById('cursorEffect');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
+        if (cursor && !isTouchDevice) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        }
         
-        // Hover effect on love text
+        // Hover effect on love text (touch-friendly: also works on tap hold)
         const loveText = document.querySelector('.love-text');
-        loveText.addEventListener('mouseenter', () => {
-            loveText.style.transform = 'scale(1.05)';
-            loveText.style.transition = 'transform 0.3s ease';
-            
-            // Create burst of hearts
-            for (let i = 0; i < 40; i++) {
+        if (loveText) {
+            const triggerHeartBurst = () => {
+                loveText.style.transform = 'scale(1.02)';
+                loveText.style.transition = 'transform 0.2s ease';
+                
+                // Create burst of hearts (reduced for mobile but still beautiful)
+                const burstCount = isTouchDevice ? 25 : 40;
+                for (let i = 0; i < burstCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '💙';
+                        heart.style.position = 'fixed';
+                        heart.style.left = (window.innerWidth / 2) + (Math.random() - 0.5) * (isTouchDevice ? 280 : 400) + 'px';
+                        heart.style.top = (window.innerHeight / 2) + (Math.random() - 0.5) * (isTouchDevice ? 200 : 300) + 'px';
+                        heart.style.fontSize = (Math.random() * 26 + 14) + 'px';
+                        heart.style.pointerEvents = 'none';
+                        heart.style.zIndex = '9999';
+                        heart.style.filter = 'drop-shadow(0 0 5px #3b82f6)';
+                        heart.style.animation = 'floatHeart 1.3s ease-out forwards';
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 1300);
+                    }, i * 35);
+                }
+                
                 setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.innerHTML = '💙';
-                    heart.style.position = 'fixed';
-                    heart.style.left = (window.innerWidth / 2) + (Math.random() - 0.5) * 400 + 'px';
-                    heart.style.top = (window.innerHeight / 2) + (Math.random() - 0.5) * 300 + 'px';
-                    heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
-                    heart.style.pointerEvents = 'none';
-                    heart.style.zIndex = '9999';
-                    heart.style.filter = 'drop-shadow(0 0 5px #3b82f6)';
-                    heart.style.animation = 'floatHeart 1.5s ease-out forwards';
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 1500);
-                }, i * 40);
-            }
-        });
+                    loveText.style.transform = 'scale(1)';
+                }, 400);
+            };
+            
+            loveText.addEventListener('mouseenter', triggerHeartBurst);
+            loveText.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                triggerHeartBurst();
+            }, { passive: false });
+        }
         
-        loveText.addEventListener('mouseleave', () => {
-            loveText.style.transform = 'scale(1)';
-        });
-        
-        // Initialize all
+        // Initialize all visual elements
         createStars();
         createFloatingHearts();
         createWaveParticles();
         
-        // Initial animation on load
+        // Initial celebration on load
         window.addEventListener('load', () => {
             setTimeout(() => {
                 createSparkle(window.innerWidth / 2, window.innerHeight / 2);
-            }, 500);
+            }, 400);
             
-            // Add floating animation to subtitle
+            // Subtle subtitle animation loop
             const subtitle = document.querySelector('.subtitle');
-            setInterval(() => {
-                subtitle.style.opacity = '0.7';
-                setTimeout(() => {
-                    subtitle.style.opacity = '1';
-                }, 100);
-            }, 3000);
-        });
-        
-        // Add rotating glow effect
-        let angle = 0;
-        setInterval(() => {
-            angle += 2;
-            const rings = document.querySelector('.energy-rings');
-            if (rings) {
-                rings.style.transform = `rotate(${angle}deg)`;
+            if (subtitle) {
+                setInterval(() => {
+                    subtitle.style.opacity = '0.7';
+                    setTimeout(() => {
+                        subtitle.style.opacity = '1';
+                    }, 120);
+                }, 3200);
             }
-        }, 50);
-        
-        // Responsive resize handler
-        window.addEventListener('resize', () => {
-            const starsContainer = document.getElementById('stars');
-            const wavesContainer = document.getElementById('waveParticles');
-            starsContainer.innerHTML = '';
-            wavesContainer.innerHTML = '';
-            createStars();
-            createWaveParticles();
         });
+        
+        // Rotating glow effect for rings (performance friendly)
+        let angle = 0;
+        const ringsContainer = document.querySelector('.energy-rings');
+        if (ringsContainer) {
+            setInterval(() => {
+                angle += 1.5;
+                ringsContainer.style.transform = `rotate(${angle}deg)`;
+            }, 60);
+        }
+        
+        // Responsive resize: reinitialize stars and waves without breaking functionality
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const starsContainer = document.getElementById('stars');
+                const wavesContainer = document.getElementById('waveParticles');
+                if (starsContainer) starsContainer.innerHTML = '';
+                if (wavesContainer) wavesContainer.innerHTML = '';
+                createStars();
+                createWaveParticles();
+            }, 200);
+        });
+        
+        // Optional: ensure button doesn't cause double reload issues
+        const resetBtn = document.querySelector('.reset-btn');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                location.reload();
+            });
+        }
     })();
 </script>
 

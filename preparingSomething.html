@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>💙 deep blue heart · pyaar ka samandar 💙</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         /* ----- DARK / BLUE THEME: midnight ocean, deep navy & electric blue accents ----- */
@@ -22,6 +22,7 @@
             justify-content: center;
             position: relative;
             overflow-x: hidden;
+            padding: 12px;
         }
 
         /* floating cosmic / icy particles – subtle blue stars */
@@ -30,6 +31,7 @@
             position: absolute;
             inset: 0;
             background: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="18" r="2.2" fill="%234c7fc7" opacity="0.6"/><circle cx="45" cy="30" r="2.8" fill="%236a9eff" opacity="0.55"/><path d="M28 6 L31 13 L38 14 L33 19 L35 27 L28 23 L21 27 L23 19 L18 14 L25 13 Z" fill="%233d6eb3" opacity="0.25"/><path d="M52 44 L55 49 L60 50 L56 54 L57 59 L52 56 L47 59 L48 54 L44 50 L49 49 Z" fill="%235287d4" opacity="0.3"/><circle cx="22" cy="48" r="1.8" fill="%2382b4ff" opacity="0.5"/></svg>');
+            background-size: 40px 40px;
             opacity: 0.4;
             pointer-events: none;
             z-index: 0;
@@ -38,7 +40,7 @@
         /* floating blue hearts / crystals in background (drift) */
         .bg-heart {
             position: absolute;
-            font-size: 2.3rem;
+            font-size: 1.8rem;
             opacity: 0.18;
             animation: driftBlue 18s infinite alternate ease-in-out;
             z-index: 1;
@@ -46,24 +48,24 @@
         }
         @keyframes driftBlue {
             0% { transform: translate(0, 0) rotate(0deg); filter: drop-shadow(0 0 3px #3a7bd5);}
-            100% { transform: translate(30px, -25px) rotate(12deg); filter: drop-shadow(0 0 8px #5f9eff);}
+            100% { transform: translate(20px, -20px) rotate(10deg); filter: drop-shadow(0 0 6px #5f9eff);}
         }
         .bg1 { top: 6%; left: 4%; }
         .bg2 { bottom: 12%; right: 3%; animation-duration: 22s; }
         .bg3 { top: 22%; right: 8%; animation-duration: 26s; }
-        .bg4 { bottom: 25%; left: 7%; animation-duration: 20s; font-size: 2rem;}
+        .bg4 { bottom: 25%; left: 7%; animation-duration: 20s; font-size: 1.5rem;}
 
         /* main card – deep navy glassmorphic, cool blue glow */
         .card {
-            background: rgba(8, 18, 38, 0.65);
+            background: rgba(8, 18, 38, 0.7);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-radius: 80px 80px 100px 100px;
-            padding: 2.5rem 2.5rem 3.5rem;
-            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(70, 130, 200, 0.5) inset, 0 0 45px #1e3a8a;
+            border-radius: 50px 50px 60px 60px;
+            padding: 1.5rem 1.2rem 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(70, 130, 200, 0.5) inset, 0 0 35px #1e3a8a;
             text-align: center;
-            max-width: 600px;
-            width: 90%;
+            max-width: 550px;
+            width: 100%;
             position: relative;
             z-index: 20;
             border: 2px solid #2c5282;
@@ -74,23 +76,20 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 0.5rem 0 2rem 0;
-            filter: drop-shadow(0 15px 15px #0f2f5a);
+            margin: 10px 10px 10px 10px;
+            filter: drop-shadow(0 10px 12px #0f2f5a);
         }
 
         .heart-container {
             position: relative;
-            width: 180px;
-            height: 160px;
-            /* heart shape same as original, but with dark blue aura */
-            clip-path: path("M90,30 Q130,0 160,30 Q190,60 160,100 Q130,130 90,150 Q50,130 20,100 Q-10,60 20,30 Q50,0 90,30 Z");
-            background: #0f2846;  /* deep night heart base */
-            box-shadow: 0 0 0 4px #2c6c9e, 0 12px 25px #00000066;
-            border-radius: 0;
+            width: 130px;
+            height: 115px;
+            clip-path: path("M65,22 Q95,0 120,22 Q145,45 120,75 Q95,98 65,112 Q35,98 10,75 Q-15,45 10,22 Q35,0 65,22 Z");
+            background: #0f2846;
+            box-shadow: 0 0 0 3px #2c6c9e, 0 10px 20px #00000066;
             overflow: hidden;
         }
 
-        /* the rising water – now icy blue / deep cyan gradient */
         .water-fill {
             position: absolute;
             bottom: 0;
@@ -99,23 +98,20 @@
             background: linear-gradient(180deg, #1f6392, #0f4570, #0b2c55);
             animation: waterRise 3.8s infinite ease-in-out;
             height: 0%;
-            border-radius: 0 0 0 0;
-            box-shadow: 0 -5px 20px #2a7fbb, inset 0 5px 12px #7bb3e0;
-            transition: height 0.1s;
+            box-shadow: 0 -3px 15px #2a7fbb, inset 0 3px 8px #7bb3e0;
             z-index: 2;
         }
 
-        /* water ki chamak – electric blue reflection */
         .water-fill::after {
             content: '';
             position: absolute;
-            top: 5px;
+            top: 3px;
             left: 10%;
-            width: 40%;
-            height: 15px;
+            width: 35%;
+            height: 10px;
             background: rgba(140, 200, 255, 0.7);
             border-radius: 50%;
-            filter: blur(4px);
+            filter: blur(3px);
             opacity: 0.9;
             animation: shimmerMoveBlue 2.5s infinite;
         }
@@ -135,7 +131,6 @@
             100% { left: 5%; opacity: 0.4; }
         }
 
-        /* tiny bubbles – silver/white with blueish tint */
         .bubble {
             position: absolute;
             background: #cae9ff;
@@ -147,75 +142,80 @@
             box-shadow: 0 0 2px #7bb3ff;
         }
 
-        .b1 { width: 10px; height: 10px; bottom: 5%; left: 20%; animation-delay: 0.2s; }
-        .b2 { width: 6px; height: 6px; bottom: 2%; left: 60%; animation-delay: 0.8s; }
-        .b3 { width: 14px; height: 14px; bottom: 10%; left: 75%; animation-delay: 1.5s; }
-        .b4 { width: 7px; height: 7px; bottom: 0%; left: 40%; animation-delay: 0.5s; }
-        .b5 { width: 9px; height: 9px; bottom: 12%; left: 10%; animation-delay: 1.8s; }
+        .b1 { width: 7px; height: 7px; bottom: 5%; left: 20%; animation-delay: 0.2s; }
+        .b2 { width: 4px; height: 4px; bottom: 2%; left: 60%; animation-delay: 0.8s; }
+        .b3 { width: 10px; height: 10px; bottom: 10%; left: 75%; animation-delay: 1.5s; }
+        .b4 { width: 5px; height: 5px; bottom: 0%; left: 40%; animation-delay: 0.5s; }
+        .b5 { width: 6px; height: 6px; bottom: 12%; left: 10%; animation-delay: 1.8s; }
 
         @keyframes bubbleRise {
             0% { transform: translateY(0) scale(1); opacity: 0.5; }
-            100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+            100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
         }
 
         /* ===== HEADINGS & TEXT (icy blue / white) ===== */
         h1 {
-            font-size: 2.8rem;
+            font-size: 1.8rem;
             font-weight: 700;
             background: linear-gradient(135deg, #a0c4ff, #5d9eff, #2a6fbd);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: 1px;
-            margin: 0.5rem 0 0.2rem;
-            text-shadow: 0 6px 16px #0a2f5a;
+            letter-spacing: 0.5px;
+            margin: 0.3rem 0 0.2rem;
+            text-shadow: 0 4px 12px #0a2f5a;
         }
 
         .sub-line {
-            font-size: 1.5rem;
+            font-size: 1rem;
             background: rgba(16, 40, 70, 0.8);
-            padding: 0.5rem 2rem;
-            border-radius: 60px;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
             display: inline-block;
             color: #bbdcff;
             font-weight: 500;
             backdrop-filter: blur(4px);
-            margin: 0.8rem 0 1rem;
+            margin: 0.5rem 0 0.8rem;
             border: 1px solid #2e73b3;
-            box-shadow: 0 4px 12px #051e38;
+            box-shadow: 0 3px 8px #051e38;
         }
 
         .message {
-            font-size: 1.3rem;
+            font-size: 0.95rem;
             color: #c2e0ff;
             background: rgba(5, 20, 40, 0.65);
-            padding: 1.2rem 1.8rem;
-            border-radius: 50px;
-            line-height: 1.7;
-            margin: 1.5rem 0 2rem;
+            padding: 0.8rem 1rem;
+            border-radius: 35px;
+            line-height: 1.6;
+            margin: 1rem 0 1.5rem;
             backdrop-filter: blur(4px);
             border: 2px solid #2b6b9e;
             font-weight: 500;
         }
 
-        /* ===== SURPRISE BUTTON (dark blue / electric gradient) ===== */
+        .message span {
+            font-size: 0.85rem !important;
+        }
+
+        /* ===== SURPRISE BUTTON ===== */
         .special-btn {
             background: linear-gradient(125deg, #1557a0, #2c7ac9);
-            border: 3px solid #9bc9ff;
-            padding: 1.4rem 3rem;
-            border-radius: 80px;
-            font-size: 2rem;
+            border: 2px solid #9bc9ff;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
             font-weight: 700;
             color: white;
-            text-shadow: 0 2px 5px #0a335a;
-            box-shadow: 0 20px 30px #00000066, 0 4px 0 #0c3d6b inset, 0 -5px 20px #3f88d0 inset;
+            text-shadow: 0 1px 3px #0a335a;
+            box-shadow: 0 12px 20px #00000066, 0 3px 0 #0c3d6b inset, 0 -3px 12px #3f88d0 inset;
             cursor: pointer;
             opacity: 0;
             transform: scale(0.7);
             pointer-events: none;
             transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2), transform 0.6s ease;
-            letter-spacing: 1.5px;
-            margin: 1rem 0 0.5rem;
+            letter-spacing: 1px;
+            margin: 0.5rem 0 0.3rem;
+            width: 100%;
         }
 
         .special-btn.show {
@@ -225,21 +225,53 @@
             animation: popUpBlue 0.6s;
         }
 
-        .special-btn:hover {
-            transform: scale(1.07);
-            background: linear-gradient(125deg, #0f4790, #3c8adf);
-            box-shadow: 0 28px 40px #00000077, 0 5px 0 #0c3d6b inset, 0 -6px 25px #5f9eff inset;
+        .special-btn:active {
+            transform: scale(0.97);
         }
 
         @keyframes popUpBlue {
-            0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+            0% { opacity: 0; transform: scale(0.6) translateY(20px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* extra floating element animation (used in js) */
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-            100% { transform: translateY(-250px) rotate(20deg); opacity: 0; }
+            100% { transform: translateY(-200px) rotate(15deg); opacity: 0; }
+        }
+
+        /* Small screens ke liye extra adjustments */
+        @media (max-width: 450px) {
+            .card {
+                padding: 1.2rem 1rem 1.8rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .sub-line {
+                font-size: 0.85rem;
+                padding: 0.25rem 1rem;
+            }
+            
+            .message {
+                font-size: 0.85rem;
+                padding: 0.7rem 0.8rem;
+            }
+            
+            .message span {
+                font-size: 0.75rem !important;
+            }
+            
+            .heart-container {
+                width: 131px;
+                height: 111px;
+            }
+            
+            .special-btn {
+                font-size: 1rem;
+                padding: 0.7rem 1.2rem;
+            }
         }
     </style>
 </head>
@@ -251,12 +283,9 @@
     <div class="bg-heart bg4">✨</div>
 
     <div class="card">
-        <!-- loader: dil andar pani bharta hua (now blue ocean version) -->
         <div class="heart-water-loader">
             <div class="heart-container">
-                <!-- water fill -->
                 <div class="water-fill"></div>
-                <!-- bubbles (pani ke andar hawa ke bulbule) -->
                 <div class="bubble b1"></div>
                 <div class="bubble b2"></div>
                 <div class="bubble b3"></div>
@@ -265,21 +294,19 @@
             </div>
         </div>
 
-        <!-- heading + text (romantic but dark blue aura) -->
         <h1>dil mein pyaar bharta hai...</h1>
         <div class="sub-line">thoda sabr, gehra samandar</div>
 
         <div class="message">
             💙 dekho dil kese pyaar se bhar raha hai 💙<br>
-            <span style="font-size: 1.1rem; display: block; margin-top: 0.7rem;">
+            <span style="font-size: 0.85rem; display: block; margin-top: 0.5rem;">
                 har ik qatra ek khwahish, ek dua,<br> 
                 aapke liye kuch khaas tayar hai abhi.
             </span>
         </div>
 
-        <!-- 10 second baad ye button dikhega (unchanged functionality) -->
         <button class="special-btn" id="surpriseBtn" onclick="location.href='question.html'">
-            🎁  kuch khaas tayar hai  🎁
+            🎁 kuch khaas tayar hai 🎁
         </button>
     </div>
 
@@ -287,16 +314,11 @@
         (function() {
             const button = document.getElementById('surpriseBtn');
             
-            // exactly 10 seconds (10000 ms) ke baad button show hoga - functionality SAME as original
             setTimeout(() => {
                 button.classList.add('show');
             }, 10000);
 
-            // jab button click hoga to celebration - original alert + floating elements
             button.addEventListener('click', function() {
-                // alert('💙 JANMDIN MUBARAK HO! 💙\nAapke liye pyaar se kuch khaas tayar kiya hai — dil se! (blue edition)');
-
-                // extra celebration: pani ki tarah bubbles aur hearts (blue themed)
                 for (let i = 0; i < 12; i++) {
                     createFloatingElement('💧');
                     createFloatingElement('💙');
@@ -311,17 +333,17 @@
                 el.style.position = 'fixed';
                 el.style.left = Math.random() * 100 + '%';
                 el.style.bottom = '0';
-                el.style.fontSize = (20 + Math.random() * 35) + 'px';
+                el.style.fontSize = (16 + Math.random() * 25) + 'px';
                 el.style.zIndex = '9999';
                 el.style.pointerEvents = 'none';
                 el.style.opacity = '0.8';
-                el.style.filter = 'drop-shadow(0 0 8px #2f7bcb)';
-                el.style.animation = `floatUp ${1.5 + Math.random() * 1.5}s ease-out forwards`;
+                el.style.filter = 'drop-shadow(0 0 6px #2f7bcb)';
+                el.style.animation = `floatUp ${1.2 + Math.random() * 1.5}s ease-out forwards`;
                 document.body.appendChild(el);
 
                 setTimeout(() => {
                     if (el.parentNode) el.remove();
-                }, 3000);
+                }, 2500);
             }
         })();
     </script>
