@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎁 time to celebrate · deep blue edition 🎂</title>
+  <!-- canvas-confetti for the party bomb sprinkle effect (only hover sprinkles now) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 20%, #0a1f3e, #051124 70%, #020a1a);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- background sprinkles (static party dots) - now icy blue & deep navy tones ---------- */
+    .sprinkle-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sprinkle-bg span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #4d7cbf;
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      opacity: 0.5;
+      animation: floatSprinkle 8s infinite ease-in-out;
+      box-shadow: 0 0 0 1px #7bb3ff inset;
+    }
+
+    /* random shapes & colours – dark/blue static playful sprinkles */
+    .sprinkle-bg span:nth-child(1) { top: 12%; left: 5%; width: 14px; height: 6px; background: #3a7bd5; transform: rotate(20deg); animation-duration: 11s; }
+    .sprinkle-bg span:nth-child(2) { top: 80%; left: 90%; width: 18px; height: 9px; background: #1f5bb5; border-radius: 50% 20% 50% 30%; animation-duration: 14s; }
+    .sprinkle-bg span:nth-child(3) { top: 45%; left: 15%; width: 12px; height: 12px; background: #2c6c9e; border-radius: 30% 70% 40% 60%; transform: rotate(45deg); animation-duration: 9s; }
+    .sprinkle-bg span:nth-child(4) { top: 70%; left: 30%; width: 22px; height: 7px; background: #4a86c9; border-radius: 40% 20% 50% 50%; animation-duration: 12s; }
+    .sprinkle-bg span:nth-child(5) { top: 30%; left: 85%; width: 16px; height: 16px; background: #5f8ec9; clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 80% 40%, 50% 70%, 20% 40%, 0% 20%); animation-duration: 16s; }
+    .sprinkle-bg span:nth-child(6) { top: 55%; left: 55%; width: 10px; height: 20px; background: #2e73b3; border-radius: 30% 70% 30% 70%; transform: rotate(-15deg); animation-duration: 10s; }
+    .sprinkle-bg span:nth-child(7) { top: 88%; left: 12%; width: 20px; height: 10px; background: #1f6392; border-radius: 2rem 2rem 1rem 1rem; animation-duration: 13s; }
+    .sprinkle-bg span:nth-child(8) { top: 18%; left: 68%; width: 15px; height: 15px; background: #3d6eb3; border-radius: 20% 70% 20% 70%; animation-duration: 7s; }
+    .sprinkle-bg span:nth-child(9) { top: 93%; left: 72%; width: 24px; height: 8px; background: #2874b8; border-radius: 30% 80% 20% 70%; animation-duration: 18s; }
+    .sprinkle-bg span:nth-child(10) { top: 40%; left: 96%; width: 18px; height: 10px; background: #2f6eb0; transform: skew(10deg); animation-duration: 10s; }
+    .sprinkle-bg span:nth-child(11) { top: 63%; left: 8%; width: 12px; height: 20px; background: #3a78b5; border-radius: 2rem 0.5rem 2rem 0.5rem; animation-duration: 12s; }
+    .sprinkle-bg span:nth-child(12) { top: 8%; left: 45%; width: 25px; height: 9px; background: #4d82bc; border-radius: 20% 80% 20% 80%; animation-duration: 14s; }
+
+    @keyframes floatSprinkle {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-25px) rotate(20deg) scale(1.2); opacity: 0.8; }
+      100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.4; }
+    }
+
+    /* ---------- main card - dark glassmorphic deep blue ---------- */
+    .celebrate-card {
+      position: relative;
+      z-index: 20;
+      max-width: 700px;
+      width: 90%;
+      background: rgba(8, 18, 38, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 60px 60px 40px 40px;
+      box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 50, 100, 0.4);
+      padding: 3rem 2rem 4rem 2rem;
+      text-align: center;
+      border: 2px solid rgba(50, 120, 200, 0.6);
+      transition: transform 0.2s ease;
+    }
+
+    /* ----- top gift icon (shiny blue/cool tones) ----- */
+    .gift-icon {
+      margin-top: -1.5rem;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 10px 10px rgba(0, 100, 200, 0.4));
+      animation: gentleWobble 4s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    .gift-icon svg {
+      width: 80px;
+      height: 80px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(6deg) scale(1.05); }
+      75% { transform: rotate(-4deg) scale(1.02); }
+    }
+
+    /* ----- heading - icy blue gradient ----- */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(130deg, #7bb3ff, #3d7fdb, #1f5bb5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 0 #0a2f5a, 0 8px 20px rgba(0, 100, 200, 0.3);
+      line-height: 1.2;
+    }
+
+    /* ----- paragraph - cool blue tones ----- */
+    .party-text {
+      font-size: 1.3rem;
+      color: #bbdbff;
+      background: rgba(5, 20, 45, 0.7);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 1.5rem 0 2rem 0;
+      backdrop-filter: blur(4px);
+      border: 1px dashed #3a7bd5;
+      font-weight: 500;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ----- LET'S CELEBRATE button - electric blue gradient ----- */
+    .celebrate-btn {
+      background: linear-gradient(125deg, #1f5bb5, #3d7fdb);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 16px 0 #0c3d6b, 0 20px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.12s ease;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      border: 2px solid #7bb3ff;
+      margin-top: 1rem;
+      transform: translateY(0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .celebrate-btn:active {
+      transform: translateY(12px);
+      box-shadow: 0 6px 0 #0c3d6b, 0 18px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* mini sprinkle inside button (extra fun) */
+    .btn-sprinkle {
+      font-size: 2.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 2px #7bb3ff);
+    }
+
+    /* ----- message after click - icy blue feedback (no sprinkles) ----- */
+    .pop-message {
+      margin-top: 2.5rem;
+      font-size: 1.4rem;
+      color: #c2e0ff;
+      background: rgba(8, 25, 50, 0.85);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+      border: 2px dotted #3a7bd5;
+      font-weight: 600;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    .pop-message.show {
+      opacity: 1;
+    }
+
+    /* disable button temporarily to prevent multiple clicks */
+    .celebrate-btn.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+      transform: translateY(0);
+    }
+
+    /* responsive love */
+    @media (max-width: 500px) {
+      h1 { font-size: 2.6rem; }
+      .celebrate-btn { font-size: 1.5rem; padding: 0.8rem 1.6rem; }
+      .party-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background sprinkles – static but party-ish (dark/blue floating) -->
+  <div class="sprinkle-bg">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- main celebration card - deep blue edition -->
+  <div class="celebrate-card">
+    <!-- beautiful gift icon at the top (present with ribbon) - recolored to blue/gold accents -->
+    <div class="gift-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- main gift box - deep blue -->
+        <rect x="20" y="40" width="60" height="40" rx="8" fill="#1f5bb5" stroke="#0c3d6b" stroke-width="3"/>
+        <!-- lid - lighter blue -->
+        <rect x="15" y="25" width="70" height="18" rx="8" fill="#3d7fdb" stroke="#0c3d6b" stroke-width="3"/>
+        <!-- ribbon vertical - icy gold -->
+        <rect x="46" y="25" width="8" height="55" fill="#7bb3ff" stroke="#4a86c9" stroke-width="2.5" rx="3"/>
+        <!-- ribbon horizontal on lid -->
+        <rect x="15" y="32" width="70" height="8" fill="#7bb3ff" stroke="#4a86c9" stroke-width="2.5" rx="3"/>
+        <!-- bow left -->
+        <ellipse cx="38" cy="22" rx="10" ry="14" fill="#7bb3ff" stroke="#4a86c9" stroke-width="2" transform="rotate(-25 38 22)"/>
+        <!-- bow right -->
+        <ellipse cx="62" cy="22" rx="10" ry="14" fill="#7bb3ff" stroke="#4a86c9" stroke-width="2" transform="rotate(25 62 22)"/>
+        <!-- sparkles on gift - white/blue -->
+        <circle cx="28" cy="52" r="4" fill="#b8d4ff" stroke="#5f9eff" stroke-width="1.5"/>
+        <circle cx="72" cy="65" r="4" fill="#b8d4ff" stroke="#5f9eff" stroke-width="1.5"/>
+        <circle cx="55" cy="70" r="3.5" fill="#b8d4ff" stroke="#5f9eff" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- heading -->
+    <h1>time to celebrate</h1>
+
+    <!-- description paragraph -->
+    <div class="party-text">
+      🎉 Another year around the sun — <br> let's make it glitter! 💙
+    </div>
+
+    <!-- big LET'S CELEBRATE button -->
+    <div>
+      <button class="celebrate-btn" id="partyPopperBtn">
+        <span class="btn-sprinkle">✨</span> let's celebrate <span class="btn-sprinkle">🎊</span>
+      </button>
+    </div>
+
+    <!-- message appears after click (no sprinkles, just message) -->
+    <div id="popFeedback" class="pop-message">
+      🎈 happy birthday! 🎈 💙
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const button = document.getElementById('partyPopperBtn');
+      const feedbackEl = document.getElementById('popFeedback');
+      let redirectTimer = null;
+      let isProcessing = false;
+
+      // show feedback message only (NO sprinkles on click)
+      const showFeedback = () => {
+        feedbackEl.classList.add('show');
+        setTimeout(() => {
+          feedbackEl.classList.remove('show');
+        }, 4000);
+      };
+
+      // main click handler: NO sprinkles, just show message and redirect after 1 second
+      const handleCelebrate = (e) => {
+        e.preventDefault();
+        
+        // prevent multiple clicks while processing
+        if (isProcessing) return;
+        isProcessing = true;
+        
+        // add disabled class to button for visual feedback
+        button.classList.add('disabled');
+        
+        // show the pop message (NO confetti sprinkles on click)
+        showFeedback();
+        
+        // set timer to redirect after 1 second
+        redirectTimer = setTimeout(() => {
+          // redirect to Birthday.html (same directory)
+          window.location.href = 'Birthday.html';
+        }, 1000);
+      };
+
+      // attach click event to button
+      button.addEventListener('click', handleCelebrate);
+
+      // ONLY HOVER SPRINKLES REMAIN - small pop on hover (mini confetti)
+      button.addEventListener('mouseenter', () => {
+        // only do mini confetti if not processing (avoid spam)
+        if (!isProcessing) {
+          confetti({
+            particleCount: 12,
+            spread: 40,
+            origin: { y: 0.7, x: 0.5 },
+            startVelocity: 15,
+            colors: ['#7bb3ff', '#3d7fdb', '#b8d4ff'],
+            decay: 0.9,
+            ticks: 100
+          });
+        }
+      });
+
+      // cleanup timer if page unloads
+      window.addEventListener('beforeunload', () => {
+        if (redirectTimer) clearTimeout(redirectTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
